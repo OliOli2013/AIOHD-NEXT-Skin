@@ -17,7 +17,9 @@ Autor modyfikacji: Paweł Pawełek. Baza: MetrixHD autorstwa iMaxxx / zespołu O
 - Pogoda: Auto korzysta najpierw z Weather Plugin, następnie z OpenATV / MetrixWeather. Launcher pełnego ekranu jest niezależny.
 - Aktualizacje: wyłącznie oficjalne GitHub Releases, TLS z weryfikacją certyfikatów i SHA-256, jeśli GitHub zwraca digest zasobu. Instalacja wyłącznie za zgodą użytkownika.
 
-## Instalacja i ustawienia
+## Pobieranie i instalacja
+
+**Do testów:** [AIOHD NEXT Live Grid 4.0.0-r0 (IPK)](https://github.com/OliOli2013/AIOHD-NEXT-Skin/releases/download/4.0.0/enigma2-plugin-skins-aiohd-next_4.0.0-r0_all.ipk). To paczka testowa, niezależnie od etykiety „Latest” na GitHubie. [Starsze wydania](https://github.com/OliOli2013/AIOHD-NEXT-Skin/releases).
 
 Najpierw wykonaj kopię ustawień, nie instaluj podczas nagrania. Przenieś IPK do `/tmp` odbiornika i wykonaj:
 
