@@ -1,12 +1,23 @@
 <?xml version='1.0' encoding='utf-8'?>
 <skin>
   <!-- cf#_#start -->
-  <screen name="InfoBarLite" backgroundColor="transparent" flags="wfNoBorder" position="0,15" size="1920,1080" title="InfoBar">
-    <panel name="INFOBARKEYSNONVISIBLE" />
-    <panel name="INFOBARSTYLEMODERN" />
-    <!--panel name="INFOBARCHANNELNAME" />
-		<panel name="INFOBARSERVICEINFO" />
-		<panel name="INFOBARRECORDSTATE" />
-		<panel name="INFOBARTUNERINFO" /-->
+  <screen name="InfoBarLite" backgroundColor="transparent" flags="wfNoBorder" position="0,0" size="1920,1080" title="InfoBar">
+    <eLabel position="64,894" size="1792,126" backgroundColor="nextDock" zPosition="-3" cornerRadius="22" />
+    <widget source="session.CurrentService" render="Picon" position="89,909" size="143,84" alphatest="blend" scale="1" transparent="1" zPosition="6">
+      <convert type="ServiceName">Reference</convert>
+    </widget>
+    <eLabel position="254,913" size="1,88" backgroundColor="nextDivider" zPosition="1" />
+    <widget source="session.CurrentService" render="Label" position="279,906" size="1220,35" font="NextBold;22" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="ServiceName">Name</convert>
+    </widget>
+    <widget source="session.Event_Now" render="RunningText" position="279,944" size="1190,52" font="MeridianDisplay;37" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" options="movetype=running,direction=left,step=2,steptime=52,startdelay=2400,pause=1800,always=0,nowrap">
+      <convert type="AIONextContext">title</convert>
+    </widget>
+    <widget source="global.CurrentTime" render="Label" position="1540,908" size="282,59" font="Next;40" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1" halign="right">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="session.Event_Now" render="Progress" position="1538,982" size="284,5" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0" zPosition="5">
+      <convert type="EventTime">Progress</convert>
+    </widget>
   </screen>
 </skin>

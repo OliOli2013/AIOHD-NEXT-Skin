@@ -1,3 +1,19 @@
+# Weryfikacja Meridian 5.0.0-r0
+
+Lokalnie uruchom polecenia z README. Testy obejmują składnię i składanie paneli XML, widgety systemowe, czcionki i grafiki, geometrię na ekranie Full HD, trzy rozmiary listy, palety, migrację z 4.0, pogodę, EPG i aktualizator. Budowanie sprawdza sumę każdego pliku w paczce.
+
+## Próba na odbiorniku
+
+1. Na przypisanym slocie OpenATV zrób kopię ustawień. Zanotuj wybrany akcent, powierzchnię oraz rozmiar listy w 4.0. Zainstaluj IPK i zrestartuj GUI.
+2. Otwórz InfoBar i drugi ekran INFO na kanale SAT i IPTV. Sprawdź długi polski tytuł, brak EPG, wyłączoną pogodę, przezroczystość na jasnym obrazie oraz tryb Lite, jeśli jest włączony.
+3. Porównaj trzy rozmiary listy, widok dwuliniowy, zmianę bukietu oraz podgląd wideo. Otwórz EPG jednej stacji i graficzne EPG z podglądem oraz bez niego. Zmiana zaznaczenia powinna zmienić opis audycji.
+4. Sprawdź menu, listę i siatkę wtyczek, odtwarzanie nagrania, głośność, Style oraz Live Center. Przełącz akcent i sprawdź go po restarcie.
+5. Przy osobnej próbie świeżej instalacji sprawdź domyślną paletę Meridian i działanie powrotu do MetrixHD.
+
+Wynik testu na fizycznym odbiorniku pozostaje do potwierdzenia.
+
+---
+
 # Testy AIOHD NEXT 4.0.0-r0
 
 ## Automatyczne

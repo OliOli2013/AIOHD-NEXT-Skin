@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin>
+  <screen name="MeridianMasthead">
+    <ePixmap pixmap="meridian/mark.png" position="72,40" size="52,48" alphatest="blend" zPosition="2" />
+    <eLabel text="AIOHD NEXT" position="140,44" size="182,40" font="NextBold;24" foregroundColor="nextText" transparent="1" valign="center" zPosition="5" />
+    <eLabel position="328,65" size="1232,1" backgroundColor="nextDivider" zPosition="1" />
+    <widget source="global.CurrentTime" render="Label" position="1580,32" size="268,68" font="Next;43" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1" halign="right">
+      <convert type="ClockToText">Default</convert>
+    </widget>
+  </screen>
+  <screen name="MeridianKeys">
+    <eLabel position="72,975" size="1776,1" backgroundColor="nextDivider" zPosition="1" />
+    <widget source="key_red" render="FixedLabel" position="72,1005" size="12,12" cornerRadius="6" backgroundColor="red" zPosition="5" conditional="key_red" objectTypes="key_red,StaticText">
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="key_red" render="Label" position="97,987" size="400,48" font="Next;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" conditional="key_red" noWrap="1" objectTypes="key_red,StaticText" />
+    <widget source="key_green" render="FixedLabel" position="516,1005" size="12,12" cornerRadius="6" backgroundColor="green" zPosition="5" conditional="key_green" objectTypes="key_green,StaticText">
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="key_green" render="Label" position="541,987" size="400,48" font="Next;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" conditional="key_green" noWrap="1" objectTypes="key_green,StaticText" />
+    <widget source="key_yellow" render="FixedLabel" position="960,1005" size="12,12" cornerRadius="6" backgroundColor="yellow" zPosition="5" conditional="key_yellow" objectTypes="key_yellow,StaticText">
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="key_yellow" render="Label" position="985,987" size="400,48" font="Next;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" conditional="key_yellow" noWrap="1" objectTypes="key_yellow,StaticText" />
+    <widget source="key_blue" render="FixedLabel" position="1404,1005" size="12,12" cornerRadius="6" backgroundColor="blue" zPosition="5" conditional="key_blue" objectTypes="key_blue,StaticText">
+      <convert type="ConditionalShowHide" />
+    </widget>
+    <widget source="key_blue" render="Label" position="1429,987" size="400,48" font="Next;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" conditional="key_blue" noWrap="1" objectTypes="key_blue,StaticText" />
+    <widget position="97,987" size="400,48" font="Next;23" foregroundColor="red" transparent="1" valign="center" zPosition="6" conditional="key_red" noWrap="1" objectTypes="key_red,Label,Button" name="key_red" />
+    <widget position="541,987" size="400,48" font="Next;23" foregroundColor="green" transparent="1" valign="center" zPosition="6" conditional="key_green" noWrap="1" objectTypes="key_green,Label,Button" name="key_green" />
+    <widget position="985,987" size="400,48" font="Next;23" foregroundColor="yellow" transparent="1" valign="center" zPosition="6" conditional="key_yellow" noWrap="1" objectTypes="key_yellow,Label,Button" name="key_yellow" />
+    <widget position="1429,987" size="400,48" font="Next;23" foregroundColor="blue" transparent="1" valign="center" zPosition="6" conditional="key_blue" noWrap="1" objectTypes="key_blue,Label,Button" name="key_blue" />
+  </screen>
+  <screen name="MeridianEventDetails">
+    <panel name="MeridianMasthead" />
+    <widget source="Title" render="Label" position="72,91" size="1670,79" font="MeridianDisplay;52" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1" />
+    <eLabel position="72,184" size="610,776" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <eLabel position="702,184" size="1146,776" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <ePixmap pixmap="meridian/atlas.png" position="84,198" size="588,298" alphatest="blend" zPosition="2" />
+    <eLabel text="Channel" position="110,514" size="520,32" font="NextBold;21" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
+    <widget name="channel" position="110,552" size="526,85" font="MeridianDisplay;33" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <eLabel position="110,663" size="520,1" backgroundColor="nextDivider" zPosition="1" />
+    <eLabel text="Time" position="110,688" size="500,35" font="NextBold;21" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
+    <widget name="datetime" position="110,731" size="530,95" font="Next;26" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <widget name="duration" position="110,851" size="520,58" font="NextBold;25" foregroundColor="nextMuted" transparent="1" zPosition="6" valign="center" />
+    <eLabel text="Description" position="740,217" size="1058,44" font="NextBold;25" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
+    <widget name="epg_description" position="740,284" size="1064,635" font="Next;28" foregroundColor="nextText" transparent="1" zPosition="6" scrollbarMode="showOnDemand" backgroundColor="nextCard" />
+    <panel name="MeridianKeys" />
+    <applet type="onLayoutFinish">
+from Components.config import config
+if getattr(self, "event", None) is None and not self["epg_description"].getText():
+    self["epg_description"].setText("Brak danych EPG dla tej audycji." if config.osd.language.value.startswith("pl") else "No EPG information for this event.")
+</applet>
+  </screen>
+  <screen name="MeridianGraph">
+    <panel name="MeridianMasthead" />
+    <eLabel text="Electronic Program Guide" position="72,91" size="1670,79" font="MeridianDisplay;52" foregroundColor="nextText" transparent="1" valign="center" zPosition="5" noWrap="1" />
+    <eLabel position="72,184" size="1776,220" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <eLabel position="72,425" size="1776,535" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <widget source="Service" render="Label" position="105,203" size="1040,35" font="NextBold;23" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="ServiceName">Name</convert>
+    </widget>
+    <widget source="Event" render="RunningText" position="105,241" size="1330,59" font="MeridianDisplay;40" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" options="movetype=running,direction=left,step=2,steptime=52,startdelay=2400,pause=1800,always=0,nowrap">
+      <convert type="AIONextContext">title</convert>
+    </widget>
+    <widget source="Event" render="RunningText" position="105,308" size="1300,69" font="Next;23" foregroundColor="nextMuted" transparent="1" valign="top" zPosition="6" options="movetype=swimming,direction=top,step=1,steptime=70,startdelay=3200,pagedelay=2800,pagelength=51,always=0,wrap">
+      <convert type="EventName">FullDescription</convert>
+    </widget>
+    <widget name="timeline_text" position="92,443" size="1736,45" itemHeight="45" TimelineFont="NextBold;22" borderColor="nextDivider" borderWidth="1" foregroundColor="nextAccent" backgroundColor="nextCard" TimelineAlignment="left" zPosition="1" transparent="1" />
+    <widget name="bouquetlist" position="92,443" size="1736,45" zPosition="2" itemHeight="45" font="NextBold;23" borderColor="nextDivider" borderWidth="1" backgroundColor="nextCardHi" foregroundColor="#00F2F7FB" backgroundColorSelected="nextSelection" foregroundColorSelected="#00FFFFFF" transparent="0" />
+    <widget name="list" position="92,495" size="1736,446" itemHeight="48" ServiceFontGraphical="NextBold;23" EntryFontGraphical="Next;22" ServiceForegroundColor="epg-service-foreground" ServiceForegroundColorNow="epg-service-now-foreground" ServiceBackgroundColor="nextCardHi" ServiceBackgroundColorNow="nextAccentDim" EntryForegroundColor="nextText" EntryForegroundColorSelected="#00FFFFFF" EntryBackgroundColor="nextCard" EntryBackgroundColorSelected="nextSelection" EntryBackgroundColorNow="nextAccentDim" EntryBackgroundColorNowSelected="nextSelection" EntryForegroundColorNow="#00FFFFFF" EntryForegroundColorNowSelected="#00FFFFFF" ServiceBorderColor="nextDivider" ServiceBorderWidth="1" ServiceNamePadding="9" EntryBorderColor="nextDivider" EventBorderWidth="1" EventNamePadding="9" RecordForegroundColor="#00FFFFFF" RecordForegroundColorSelected="#00FFFFFF" RecordBackgroundColor="#00D13333" RecordBackgroundColorSelected="#009E2626" ZapForegroundColor="#00FFFFFF" ZapBackgroundColor="#00669466" ZapForegroundColorSelected="#00FFFFFF" ZapBackgroundColorSelected="#00436143" enableWrapAround="1" scrollbarMode="showNever" transparent="0" />
+    <widget name="timeline0" position="92,493" size="1,450" pixmap="meridian/tick.png" alphatest="blend" zPosition="2" />
+    <widget name="timeline1" position="92,493" size="1,450" pixmap="meridian/tick.png" alphatest="blend" zPosition="2" />
+    <widget name="timeline2" position="92,493" size="1,450" pixmap="meridian/tick.png" alphatest="blend" zPosition="2" />
+    <widget name="timeline3" position="92,493" size="1,450" pixmap="meridian/tick.png" alphatest="blend" zPosition="2" />
+    <widget name="timeline4" position="92,493" size="1,450" pixmap="meridian/tick.png" alphatest="blend" zPosition="2" />
+    <widget name="timeline5" position="92,493" size="1,450" pixmap="meridian/tick.png" alphatest="blend" zPosition="2" />
+    <widget name="timeline_now" position="92,487" size="8,456" pixmap="meridian/now.png" alphatest="blend" zPosition="3" />
+    <panel name="MeridianKeys" />
+  </screen>
+  <screen name="AIONextStyle" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="nextBg">
+    <panel name="MeridianMasthead" />
+    <widget name="heading" position="72,91" size="1720,79" font="MeridianDisplay;50" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <eLabel position="72,184" size="1112,776" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <eLabel position="1200,184" size="648,776" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <widget name="config" position="100,219" size="1056,594" itemHeight="66" font="Next;29" scrollbarMode="showOnDemand" backgroundColor="nextCard" foregroundColor="nextText" backgroundColorSelected="nextSelection" foregroundColorSelected="white" zPosition="4" />
+    <ePixmap pixmap="meridian/atlas.png" position="1230,203" size="588,298" alphatest="blend" zPosition="2" />
+    <eLabel position="1236,525" size="574,1" backgroundColor="nextDivider" zPosition="1" />
+    <widget name="description" position="1236,558" size="571,302" font="Next;24" foregroundColor="nextMuted" transparent="1" zPosition="6" valign="top" />
+    <widget name="update_status" position="103,858" size="1041,72" font="NextBold;22" foregroundColor="nextAccent" transparent="1" zPosition="6" valign="center" />
+    <eLabel position="72,975" size="1776,1" backgroundColor="nextDivider" zPosition="1" />
+    <eLabel position="72,1005" size="12,12" backgroundColor="red" zPosition="2" cornerRadius="6" />
+    <widget name="key_red" position="98,985" size="394,52" font="Next;24" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <eLabel position="516,1005" size="12,12" backgroundColor="green" zPosition="2" cornerRadius="6" />
+    <widget name="key_green" position="542,985" size="394,52" font="Next;24" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <eLabel position="960,1005" size="12,12" backgroundColor="yellow" zPosition="2" cornerRadius="6" />
+    <widget name="key_yellow" position="986,985" size="394,52" font="Next;24" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <eLabel position="1404,1005" size="12,12" backgroundColor="blue" zPosition="2" cornerRadius="6" />
+    <widget name="key_blue" position="1430,985" size="394,52" font="Next;24" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+  </screen>
+  <screen name="AIONextDashboard" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="nextBg">
+    <ePixmap pixmap="meridian/mark.png" position="72,40" size="52,48" alphatest="blend" zPosition="2" />
+    <eLabel text="AIOHD NEXT" position="140,44" size="182,40" font="NextBold;24" foregroundColor="nextText" transparent="1" valign="center" zPosition="5" />
+    <eLabel position="328,65" size="1120,1" backgroundColor="nextDivider" zPosition="1" />
+    <widget name="clock" position="1514,33" size="334,62" font="Next;27" foregroundColor="nextText" transparent="1" zPosition="6" halign="right" valign="center" />
+    <eLabel text="Live Center" position="72,91" size="1670,79" font="MeridianDisplay;52" foregroundColor="nextText" transparent="1" valign="center" zPosition="5" noWrap="1" />
+    <eLabel position="72,184" size="1104,410" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <eLabel position="1192,184" size="656,410" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <eLabel position="72,612" size="1104,347" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <eLabel position="1192,612" size="656,347" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <eLabel text="Now" position="112,218" size="988,35" font="NextBold;24" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
+    <widget name="channel" position="112,269" size="1010,56" font="MeridianDisplay;42" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" noWrap="1" />
+    <widget name="event" position="112,345" size="1006,116" font="Next;30" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <widget name="next" position="112,474" size="1006,89" font="Next;24" foregroundColor="nextMuted" transparent="1" zPosition="6" valign="center" />
+    <eLabel text="Signal" position="1234,218" size="558,35" font="NextBold;24" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
+    <widget name="signal" position="1234,288" size="565,253" font="Next;30" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <eLabel text="System" position="112,652" size="990,45" font="NextBold;24" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
+    <widget name="system" position="112,719" size="1012,180" font="Next;30" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <eLabel text="Recordings" position="1234,652" size="568,45" font="NextBold;24" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
+    <widget name="media" position="1234,719" size="560,180" font="Next;28" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
+    <widget name="hint" position="72,983" size="1765,63" font="Next;22" foregroundColor="nextMuted" transparent="1" zPosition="6" valign="center" />
+  </screen>
+</skin>

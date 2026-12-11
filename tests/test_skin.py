@@ -75,6 +75,14 @@ class Tests(unittest.TestCase):
   c=Cache()
   for offset in range(4):self.assertEqual(epg.upcoming(c,'selected-channel',1000)[offset][1],'ABCD'[offset])
   self.assertEqual(c.calls,1);self.assertEqual(epg.upcoming(c,'selected-channel',1210)[0][1],'C')
+ def test_title_without_epg_is_localised_and_has_no_poll_timer(self):
+  context=load('meridian_event_context',B/'Components/Converter/AIONextContext.py')
+  c=context.AIONextContext('title')
+  self.assertFalse(getattr(c,'poll_enabled',False))
+  c.source=types.SimpleNamespace(event=None)
+  self.assertEqual(c.text,'Brak informacji o programie')
+  c.source.event=types.SimpleNamespace(getEventName=lambda:'  Łowcy planet  ')
+  self.assertEqual(c.text,'Łowcy planet')
  def test_cache_bound_and_empty(self):
   epg._CACHE.clear();c=types.SimpleNamespace(lookupEvent=lambda q:[])
   for i in range(100):epg.upcoming(c,str(i),1000)
@@ -84,13 +92,13 @@ class Tests(unittest.TestCase):
   theme=load('theme',B/'Plugins/Extensions/AIONextStyle/theme.py')
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'skin.xml';original=Path('root/usr/share/enigma2/AIOHD/skin.xml').read_bytes();p.write_bytes(original)
-   for key in ['amber','violet','petrol','copper','jade','sakura','aurora']:
+   for key in ['amber','violet','petrol','copper','jade','sakura','aurora','meridian']:
     self.assertTrue(theme.apply_palette(str(p),key));self.assertEqual(theme.current_palette(str(p)),key);self.assertFalse(theme.apply_palette(str(p),key))
    self.assertEqual(p.read_bytes(),original)
 class FeatureTests(unittest.TestCase):
  def setUp(self):
   self.settings=types.SimpleNamespace(listSize=types.SimpleNamespace(value='large'),weatherEnabled=types.SimpleNamespace(value=True),weatherInline=types.SimpleNamespace(value=True),weatherProvider=types.SimpleNamespace(value='auto'),weatherPlugin=types.SimpleNamespace(value=''))
-  module('aiofeatures.settings',settings=self.settings,tr=lambda pl,en:pl);package=module('aiofeatures');package.__path__=[]
+  module('aiofeatures.settings',settings=self.settings,tr=lambda pl,en:pl);package=module('aiofeatures');package.__path__=[str(B/'Plugins/Extensions/AIONextStyle')]
  def test_channel_rows_and_no_global_change(self):
   channel=load('aiofeatures.channel',B/'Plugins/Extensions/AIONextStyle/channel.py')
   config.usage=types.SimpleNamespace(servicelist_twolines=types.SimpleNamespace(value=False))
@@ -129,11 +137,11 @@ class FeatureTests(unittest.TestCase):
   weather_session=types.SimpleNamespace(screen={});weather.start_weather_sources(weather_session);self.assertEqual(weather_session.screen[weather.SOURCE_CITY].text,'Pogoda');self.assertIn('Ładowanie',weather_session.screen[weather.SOURCE_CONDITION].text)
  def test_updater_version_and_command_safety(self):
   updater=load('aiofeatures.updater',B/'Plugins/Extensions/AIONextStyle/updater.py')
-  self.assertEqual(updater.CURRENT_PACKAGE_VERSION,'4.0.0-r0')
-  self.assertTrue(updater.is_newer('4.0.0-r1'))
-  self.assertTrue(updater.is_newer('4.0.1-r0'))
-  self.assertFalse(updater.is_newer('4.0.0-r0'))
-  self.assertFalse(updater.is_newer('3.2.1-r4'))
+  self.assertEqual(updater.CURRENT_PACKAGE_VERSION,'5.0.0-r0')
+  self.assertTrue(updater.is_newer('5.0.0-r1', updater.CURRENT_PACKAGE_VERSION))
+  self.assertTrue(updater.is_newer('5.0.1-r0', updater.CURRENT_PACKAGE_VERSION))
+  self.assertFalse(updater.is_newer('5.0.0-r0', updater.CURRENT_PACKAGE_VERSION))
+  self.assertFalse(updater.is_newer('4.0.0-r0', updater.CURRENT_PACKAGE_VERSION))
   url='https://github.com/OliOli2013/AIOHD-NEXT-Skin/releases/download/4.0.0-r1/enigma2-plugin-skins-aiohd-next_4.0.0-r1_all.ipk'
   cmd=updater.installer_command(url)
   self.assertNotIn('--no-check-certificate',cmd);self.assertIn('opkg install',cmd);self.assertIn('mktemp -d',cmd)

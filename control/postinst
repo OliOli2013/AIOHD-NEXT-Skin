@@ -1,5 +1,7 @@
 #!/bin/sh
 set -eu
-if [ -n "${D:-}" ] || [ -n "${IPKG_INSTROOT:-}" ]; then exit 0; fi
-printf '%s\n' 'AIOHD NEXT 4.0.0-r0 installed.' 'Select AIOHD and restart GUI manually.' 'No automatic restart, skin activation or system bootlogo replacement.'
-exit 0
+[ -z "${D:-}" ] || exit 0
+root=${IPKG_INSTROOT:-}
+root=${root%/}
+python3 "$root/usr/lib/enigma2/python/Plugins/Extensions/AIONextStyle/theme.py" "$root/usr/share/enigma2/AIOHD" "$root/etc/enigma2/settings"
+printf '%s\n' 'AIOHD NEXT Meridian 5.0.0-r0 installed.' 'Select AIOHD and restart the GUI manually.' 'No automatic restart or skin activation.'

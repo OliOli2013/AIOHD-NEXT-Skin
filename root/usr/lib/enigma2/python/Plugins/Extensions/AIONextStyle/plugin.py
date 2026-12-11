@@ -10,16 +10,18 @@ from Components.Label import Label
 from Components.config import ConfigSelection, ConfigYesNo, getConfigListEntry, configfile
 from threading import Thread
 from twisted.internet import reactor
-from .theme import PALETTE_CHOICES, current_palette, current_surface, apply_palette
+from .theme import PALETTE_CHOICES, current_palette, current_surface, apply_palette, apply_list_size
 from .settings import settings, tr
 from .weather import weather_plugins, preferred_weather_key, open_weather, start_weather_sources
 from .updater import CURRENT_PACKAGE_VERSION, fetch_latest, installer_command, installed_version
 
-SKIN_PATH = '/usr/share/enigma2/AIOHD/skin.xml'
+SKIN_DIR = '/usr/share/enigma2/AIOHD'
+SKIN_PATH = SKIN_DIR + '/skin.xml'
+TEMPLATES_PATH = SKIN_DIR + '/skinTemplates.xml'
 
 
 class AIONextStyle(Screen, ConfigListScreen):
-    skin = '''<screen name="AIONextStyle" position="center,center" size="1360,800" title="AIOHD NEXT 4.0.0" backgroundColor="#000B111A">
+    skin = '''<screen name="AIONextStyle" position="center,center" size="1360,800" title="AIOHD NEXT Meridian 5.0.0" backgroundColor="#000B111A">
       <eLabel position="0,0" size="1360,6" backgroundColor="#0034D6CF" />
       <widget name="heading" position="44,30" size="1272,56" font="Regular;36" foregroundColor="#00F2F5FA" backgroundColor="#000B111A" />
       <widget name="config" position="44,122" size="1272,336" itemHeight="48" font="Regular;30" backgroundColor="#00141E2A" foregroundColor="#00F2F5FA" backgroundColorSelected="#00007678" foregroundColorSelected="#00FFFFFF" scrollbarMode="showOnDemand" />
@@ -37,7 +39,7 @@ class AIONextStyle(Screen, ConfigListScreen):
 
     def __init__(self, session):
         Screen.__init__(self, session)
-        self.setTitle('AIOHD NEXT 4.0.0')
+        self.setTitle('AIOHD NEXT Meridian %s' % CURRENT_PACKAGE_VERSION.split('-')[0])
         self['heading'] = Label(tr('AIOHD NEXT — wygląd i pogoda', 'AIOHD NEXT — appearance and weather'))
         self['key_red'] = Label(tr('Anuluj', 'Cancel'))
         self['key_green'] = Label(tr('Zapisz', 'Save'))
@@ -196,6 +198,7 @@ class AIONextStyle(Screen, ConfigListScreen):
                           self.weatherProvider.value != settings.weatherProvider.value)
         try:
             restart_needed = apply_palette(SKIN_PATH, self.palette.value, self.surface.value) or restart_needed
+            restart_needed = apply_list_size(TEMPLATES_PATH, self.listSize.value) or restart_needed
             settings.listSize.value = self.listSize.value
             settings.weatherInline.value = self.weatherInline.value
             settings.weatherProvider.value = self.weatherProvider.value

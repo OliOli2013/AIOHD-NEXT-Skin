@@ -1,3 +1,11 @@
+## 5.0.0-r0 — Meridian · 2026-12-10
+
+- Nowy pasek TV, tryb Lite i drugi ekran INFO. Tytuł audycji, jej opis i czas emisji mają osobne miejsca.
+- Menu pokazuje oglądany kanał oraz opis aktualnie wybranej funkcji. Lista kanałów łączy PiG, opis i cztery kolejne emisje.
+- Nowe układy pojedynczego i graficznego EPG, informacji o audycji, menu wtyczek, ustawień, odtwarzacza, głośności i Live Center.
+- Lokalna grafika orbitalna i czcionka DejaVu Serif. Dziesiąty akcent Meridian, ciemniejsze tło Cinema Glass oraz zachowanie wybranego stylu przy aktualizacji z 4.0.
+- Rozmiar wiersza działa również w szablonach nowej listy OpenATV. Oznaczenia kolorowych klawiszy w udostępnionych panelach odpowiadają dostępnym czynnościom.
+
 ## 4.0.0-r0 — 2026-11-27 (test)
 
 - Live Grid: przebudowane główne ekrany, dolny dock, rozdzielone czasy i tytuły EPG, procent postępu audycji.
