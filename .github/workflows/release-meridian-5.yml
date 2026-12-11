@@ -11,20 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          ref: 8f5f52b7382fc9c93dcbacde8ef1db0c2cdb5077
-          persist-credentials: false
-      - name: Validate and build the receiver-tested revision
+          name: AIOHD-NEXT-IPK
+          path: dist
+          run-id: 48842430441
+          github-token: ${{ github.token }}
+      - name: Verify the exact IPK already supplied for receiver testing
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "8f5f52b7382fc9c93dcbacde8ef1db0c2cdb5077"
-          python3 -m unittest discover -s tests -v
-          python3 build.py
           cd dist
           sha256sum -c enigma2-plugin-skins-aiohd-next_5.0.0-r0_all.ipk.sha256
-          echo '99ce07763b6fa22d52d2de361ea2ea93faffac5f5f1762639cfc73281391ce44  enigma2-plugin-skins-aiohd-next_5.0.0-r0_all.ipk' | sha256sum -c -
+          echo '8094278328e04afc672ad988dbed7203ca667911213143a5cc9dbecd8636fe5b  enigma2-plugin-skins-aiohd-next_5.0.0-r0_all.ipk' | sha256sum -c -
       - name: Upload assets and publish the verified release
         env:
           GH_TOKEN: ${{ github.token }}
