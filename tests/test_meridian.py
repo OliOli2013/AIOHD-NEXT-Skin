@@ -58,6 +58,26 @@ class MeridianTests(unittest.TestCase):
         font = Path('root') / family.get('filename').lstrip('/')
         self.assertEqual(font.read_bytes()[:4], b'\x00\x01\x00\x00')
 
+    def test_lite_shows_epg_remaining_time_between_clock_and_progress(self):
+        lite = self.screens['InfoBarLite']
+        clock = lite.find("widget[@source='global.CurrentTime']")
+        remaining = lite.find("widget[@source='session.Event_Now'][@render='Label']")
+        progress = lite.find("widget[@source='session.Event_Now'][@render='Progress']")
+        self.assertIsNotNone(remaining)
+        converters = [(c.get('type'), c.text) for c in remaining.findall('convert')]
+        self.assertEqual(converters, [('EventTime', 'Remaining'), ('RemainingToText', None)])
+        self.assertEqual(progress.findtext('convert'), 'Progress')
+
+        def box(widget):
+            x, y = map(int, widget.get('position').split(','))
+            w, h = map(int, widget.get('size').split(','))
+            return x, y, x + w, y + h
+
+        self.assertLessEqual(box(clock)[3], box(remaining)[1])
+        self.assertLessEqual(box(remaining)[3], box(progress)[1])
+        self.assertEqual(box(remaining)[2], box(clock)[2])
+        self.assertEqual(box(remaining)[2], box(progress)[2])
+
     def test_native_entry_points_and_real_epg_selection(self):
         for name in ('GraphicalEPG', 'GraphicalEPGPIG'):
             elements = list(self.expand(name))

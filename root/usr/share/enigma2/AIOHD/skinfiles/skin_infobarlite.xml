@@ -13,8 +13,12 @@
     <widget source="session.Event_Now" render="RunningText" position="279,944" size="1190,52" font="MeridianDisplay;37" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" options="movetype=running,direction=left,step=2,steptime=52,startdelay=2400,pause=1800,always=0,nowrap">
       <convert type="AIONextContext">title</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="1540,908" size="282,59" font="Next;40" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1" halign="right">
+    <widget source="global.CurrentTime" render="Label" position="1540,908" size="282,45" font="Next;40" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1" halign="right">
       <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="session.Event_Now" render="Label" position="1538,953" size="284,27" font="Next;22" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1">
+      <convert type="EventTime">Remaining</convert>
+      <convert type="RemainingToText" />
     </widget>
     <widget source="session.Event_Now" render="Progress" position="1538,982" size="284,5" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0" zPosition="5">
       <convert type="EventTime">Progress</convert>
