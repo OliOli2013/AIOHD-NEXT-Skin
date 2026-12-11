@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+[ -z "${D:-}" ] || exit 0
+root=${IPKG_INSTROOT:-}
+root=${root%/}
+skin="$root/usr/share/enigma2/AIOHD"
+if [ -f "$skin/skin.xml" ] && [ ! -f "$skin/.upgrade-style.xml" ]; then
+    cp "$skin/skin.xml" "$skin/.upgrade-style.new"
+    mv "$skin/.upgrade-style.new" "$skin/.upgrade-style.xml"
+fi

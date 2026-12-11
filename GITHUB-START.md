@@ -1,30 +1,29 @@
-# AIOHD NEXT — dane repozytorium i publikacji
+# Wdrożenie AIOHD NEXT Meridian
 
-Repozytorium: `OliOli2013/AIOHD-NEXT-Skin`
-Branch główny: `main`
+| Pole | Wartość |
+| --- | --- |
+| Repozytorium | `OliOli2013/AIOHD-NEXT-Skin` |
+| Gałąź aktualizacji | `feature/aiohd-next-5-meridian` |
+| Gałąź docelowa | `main` |
+| Pakiet | `enigma2-plugin-skins-aiohd-next` |
+| Wersja i architektura | `5.0.0-r0`, `all` |
+| Skin w selektorze | `AIOHD` |
 
-## Zalecane pole Description
+## Odtworzenie paczki
 
-> AIOHD NEXT — Full HD skin for OpenATV / Enigma2 with MiniTV, rich EPG, large channel fonts and inline weather integration.
+W klonie repozytorium wykonaj poniższe polecenia. W GitKraken możesz również wybrać gałąź aktualizacji po użyciu **Fetch**.
 
-## Website
+```sh
+git fetch origin
+git switch feature/aiohd-next-5-meridian
+python3 -m unittest discover -s tests -v
+python3 build.py
+cd dist
+sha256sum -c enigma2-plugin-skins-aiohd-next_5.0.0-r0_all.ipk.sha256
+```
 
-> https://olioli2013.github.io/aio-iptv-projekt/
+Gotowe IPK i suma SHA-256 są też w artefakcie **AIOHD-NEXT-IPK** po udanej kompilacji GitHub Actions. Instalację lokalną opisuje [README](README.md). Próby SAT, IPTV i aktualizacji z poprzedniej wersji opisuje [TESTING.md](TESTING.md).
 
-## Topics
+## Publikacja po testach
 
-`enigma2`, `openatv`, `skin`, `full-hd`, `epg`, `python3`, `aiohd-next`, `weather`
-
-## Aktualizacja 3.2.1-r5
-
-Po skopiowaniu nowych plików do lokalnego klonu w GitKraken:
-
-1. Sprawdź zmiany w **Unstaged Files**.
-2. Stage all files z zestawu aktualizacji.
-3. Commit: `AIOHD NEXT 3.2.1-r5: fix remaining OpenATV titles and add new accent palettes`.
-4. Push do `main`.
-5. Poczekaj na wynik GitHub Actions.
-6. Po teście na tunerze utwórz nowy tag/release `3.2.1r3` zamiast przesuwać istniejący tag `3.2.1`.
-7. Do wydania dodaj `enigma2-plugin-skins-aiohd-next_3.2.1-r5_all.ipk` i plik SHA256.
-
-Widoczna wersja skina pozostaje `3.2.1`; `r3` jest rewizją pakietu.
+Po sprawdzeniu paczki na odbiorniku zmiany można scalić do `main`. Do oficjalnego wydania dodaj IPK i odpowiadający mu plik SHA-256 z tej samej kompilacji. Jeśli udostępniasz wersję do szerszych testów, oznacz ją na GitHubie jako **pre-release**. Aktualizator w tunerze pomija takie wydania.

@@ -1,151 +1,140 @@
 <?xml version='1.0' encoding='utf-8'?>
 <skin>
   <screen name="InfoBar" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="transparent" title="InfoBar">
-    <!-- Live Grid TV dock with separate programme, status and weather cards. -->
-    <eLabel position="60,790" size="256,230" backgroundColor="nextDock" zPosition="-2" />
-    <eLabel position="328,790" size="1048,230" backgroundColor="nextDock" zPosition="-2" />
-    <eLabel position="1388,790" size="472,230" backgroundColor="nextDock" zPosition="-2" />
-    <eLabel position="1388,698" size="472,80" backgroundColor="nextDock" zPosition="-2" />
-    <eLabel position="612,698" size="764,80" backgroundColor="nextDock" zPosition="-2" />
-    <eLabel position="60,698" size="540,80" backgroundColor="nextDock" zPosition="-2" />
-    <eLabel position="348,790" size="120,4" backgroundColor="nextAccent" zPosition="-1" />
-    <eLabel position="1408,790" size="120,4" backgroundColor="nextAccent" zPosition="-1" />
-    <eLabel position="80,698" size="80,4" backgroundColor="nextAccent" zPosition="-1" />
-    <!-- Weather directly in the skin. -->
-    <widget source="session.AIONextWeatherIcon" render="AIONextWeatherPixmap" position="78,707" size="62,62" zPosition="8" transparent="1" />
-    <widget source="session.AIONextWeatherCity" render="Label" position="154,706" size="254,32" zPosition="8" font="NextBold;23" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center" noWrap="1" />
-    <widget source="session.AIONextWeatherCondition" render="Label" position="154,738" size="294,27" zPosition="8" font="Next;18" foregroundColor="nextMuted" backgroundColor="nextDock" transparent="1" valign="center" noWrap="1" />
-    <widget source="session.AIONextWeatherTemp" render="Label" position="450,706" size="126,60" zPosition="8" font="NextBold;32" foregroundColor="nextAccent" backgroundColor="nextDock" transparent="1" valign="center" halign="right" noWrap="1" />
-    <!-- Date and clock. -->
-    <widget source="global.CurrentTime" render="Label" position="1410,716" size="205,44" zPosition="5" font="Next;26" foregroundColor="nextMuted" backgroundColor="nextDock" transparent="1" valign="center">
-      <convert type="ClockToText">Format:%d.%m.%Y</convert>
-    </widget>
-    <widget source="global.CurrentTime" render="Label" position="1650,708" size="186,60" zPosition="5" font="Next;40" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center" halign="right">
-      <convert type="ClockToText">Default</convert>
-    </widget>
-    <!-- Picon / number block. -->
-    <widget source="session.CurrentService" render="Picon" position="82,820" size="212,106" zPosition="7" alphatest="blend" transparent="1" scale="1">
-      <convert type="ServiceName">Reference</convert>
-    </widget>
-    <widget source="session.CurrentService" render="Label" position="82,936" size="212,42" zPosition="7" font="Next;27" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center" halign="center">
+    <eLabel position="64,740" size="1792,284" backgroundColor="nextDock" zPosition="-3" cornerRadius="22" />
+    <eLabel position="286,766" size="1,232" backgroundColor="nextDivider" zPosition="1" />
+    <eLabel position="1370,766" size="1,232" backgroundColor="nextDivider" zPosition="1" />
+    <ePixmap pixmap="meridian/station.png" position="88,761" size="53,48" alphatest="blend" zPosition="2" />
+    <widget source="session.CurrentService" render="Label" position="150,763" size="110,44" font="NextBold;31" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" halign="right">
       <convert type="MetrixHDExtServiceInfo">ServiceNumber</convert>
     </widget>
-    <eLabel text="NEXT / 4.0" position="82,983" size="212,28" font="Next;16" foregroundColor="nextMuted" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" halign="center" />
-    <!-- Main Now/Next block: current description has its own line box; progress is kept below it so text can never run into the bar. -->
-    <widget source="session.CurrentService" render="Label" position="348,804" size="1004,34" zPosition="7" font="NextBold;28" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center" noWrap="1">
+    <widget source="session.CurrentService" render="Picon" position="84,836" size="180,102" alphatest="blend" scale="1" transparent="1" zPosition="6">
+      <convert type="ServiceName">Reference</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="82,961" size="183,36" font="Next;22" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" halign="center" noWrap="1">
+      <convert type="ServiceOrbitalPosition" />
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="314,755" size="1018,35" font="NextBold;25" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" noWrap="1">
       <convert type="ServiceName">Name</convert>
     </widget>
-    <widget source="session.Event_Now" render="RunningText" position="348,840" size="1004,40" zPosition="7" font="NextBold;27" foregroundColor="nextAccent" backgroundColor="nextDock" transparent="1" valign="center" halign="left" options="movetype=running,direction=left,step=2,steptime=50,startdelay=2400,pause=1600,always=0,nowrap">
-      <convert type="EventName">Name</convert>
+    <widget source="session.Event_Now" render="RunningText" position="314,796" size="1026,56" font="MeridianDisplay;42" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" options="movetype=running,direction=left,step=2,steptime=52,startdelay=2400,pause=1800,always=0,nowrap">
+      <convert type="AIONextContext">title</convert>
     </widget>
-    <widget source="session.Event_Now" render="Label" position="348,884" size="1004,48" zPosition="7" font="Next;19" foregroundColor="nextMuted" backgroundColor="nextDock" transparent="1" valign="top">
+    <widget source="session.Event_Now" render="Label" position="314,857" size="1026,54" font="Next;21" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6">
       <convert type="EventName">FullDescription</convert>
     </widget>
-    <widget source="session.Event_Now" render="Label" position="348,937" size="90,30" zPosition="7" font="Next;19" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center">
+    <widget source="session.Event_Now" render="Label" position="314,917" size="83,34" font="Next;22" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" noWrap="1">
       <convert type="EventTime">StartTime</convert>
       <convert type="ClockToText">Default</convert>
     </widget>
-    <widget source="session.Event_Now" render="Progress" position="448,947" size="590,10" zPosition="7" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0">
+    <widget source="session.Event_Now" render="Progress" position="403,931" size="592,7" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0" zPosition="5">
       <convert type="EventTime">Progress</convert>
     </widget>
-    <widget source="session.Event_Now" render="Label" position="1048,937" size="88,30" zPosition="7" font="Next;19" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center" halign="right">
+    <widget source="session.Event_Now" render="Label" position="1005,917" size="82,34" font="Next;22" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" noWrap="1" halign="right">
       <convert type="EventTime">EndTime</convert>
       <convert type="ClockToText">Default</convert>
     </widget>
-    <widget source="session.Event_Now" render="Label" position="1216,937" size="136,30" zPosition="7" font="Next;19" foregroundColor="nextGold" backgroundColor="nextDock" transparent="1" valign="center" halign="right">
+    <widget source="session.Event_Now" render="Label" position="1098,917" size="82,34" font="NextBold;21" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" halign="right">
+      <convert type="AIONextContext">percent</convert>
+    </widget>
+    <widget source="session.Event_Now" render="Label" position="1190,917" size="150,34" font="Next;22" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1">
       <convert type="EventTime">Remaining</convert>
       <convert type="RemainingToText" />
     </widget>
-    <eLabel position="348,971" size="1004,2" backgroundColor="nextDivider" zPosition="5" />
-    <eLabel text="Next" position="348,977" size="92,32" font="NextBold;18" foregroundColor="nextMuted" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" />
-    <widget source="session.Event_Next" render="Label" position="448,977" size="100,32" font="Next;19" foregroundColor="nextAccent" backgroundColor="nextDock" transparent="1" zPosition="7" valign="center">
+    <eLabel position="314,958" size="1026,1" backgroundColor="nextDivider" zPosition="1" />
+    <eLabel text="Next" position="314,967" size="117,43" font="NextBold;21" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="5" />
+    <widget source="session.Event_Next" render="Label" position="455,967" size="85,43" font="Next;22" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" noWrap="1">
       <convert type="EventTime">StartTime</convert>
       <convert type="ClockToText">Default</convert>
     </widget>
-    <widget source="session.Event_Next" render="RunningText" position="558,977" size="794,32" zPosition="5" font="Next;22" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center" halign="left" options="movetype=running,direction=left,step=2,steptime=55,startdelay=2600,pause=1600,always=0,nowrap">
+    <widget source="session.Event_Next" render="RunningText" position="552,967" size="788,43" font="Next;24" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" options="movetype=running,direction=left,step=2,steptime=52,startdelay=2400,pause=1800,always=0,nowrap">
       <convert type="EventName">Name</convert>
     </widget>
-    <eLabel text="AIOHD NEXT  /  LIVE" position="620,698" size="744,80" font="NextBold;24" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" zPosition="5" halign="center" />
-    <!-- Signal block. -->
-    <widget source="session.CurrentService" render="Label" position="1580,804" size="256,30" zPosition="7" font="Next;21" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center" halign="right">
-      <convert type="ServiceOrbitalPosition" />
+    <widget source="global.CurrentTime" render="Label" position="1397,753" size="207,54" font="MeridianDisplay;42" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="ClockToText">Default</convert>
     </widget>
-    <eLabel position="1410,802" size="27,27" font="NextBold;16" halign="center" valign="center" backgroundColor="nextDock" transparent="1" zPosition="5" text="A" foregroundColor="nextTrack" />
-    <widget position="1410,802" size="27,27" font="NextBold;16" halign="center" valign="center" backgroundColor="transparent" transparent="1" zPosition="6" text="A" source="session.TunerInfo" render="FixedLabel" foregroundColor="nextAccent">
+    <widget source="global.CurrentTime" render="Label" position="1608,758" size="220,46" font="Next;22" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" noWrap="1" halign="right">
+      <convert type="ClockToText">Format:%d.%m.%Y</convert>
+    </widget>
+    <eLabel position="1397,812" size="431,1" backgroundColor="nextDivider" zPosition="1" />
+    <widget source="session.AIONextWeatherIcon" render="AIONextWeatherPixmap" position="1397,821" size="43,43" transparent="1" zPosition="7" />
+    <widget source="session.AIONextWeatherCity" render="Label" position="1451,819" size="230,30" font="NextBold;21" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" halign="left" noWrap="1" />
+    <widget source="session.AIONextWeatherCondition" render="Label" position="1451,849" size="235,26" font="Next;17" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" halign="left" noWrap="1" />
+    <widget source="session.AIONextWeatherTemp" render="Label" position="1692,821" size="136,51" font="NextBold;29" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1" />
+    <eLabel position="1397,884" size="431,1" backgroundColor="nextDivider" zPosition="1" />
+    <eLabel text="SNR" position="1397,891" size="50,27" font="Next;17" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="5" />
+    <widget source="session.FrontendStatus" render="Label" position="1445,889" size="84,31" font="NextBold;19" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1">
+      <convert type="FrontendInfo">SNR</convert>
+    </widget>
+    <widget source="session.FrontendStatus" render="Progress" position="1397,928" size="132,4" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0" zPosition="5">
+      <convert type="FrontendInfo">SNR</convert>
+    </widget>
+    <eLabel text="AGC" position="1546,891" size="50,27" font="Next;17" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="5" />
+    <widget source="session.FrontendStatus" render="Label" position="1594,889" size="84,31" font="NextBold;19" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1">
+      <convert type="FrontendInfo">AGC</convert>
+    </widget>
+    <widget source="session.FrontendStatus" render="Progress" position="1546,928" size="132,4" foregroundColor="nextGreen" backgroundColor="nextTrack" borderWidth="0" zPosition="5">
+      <convert type="FrontendInfo">AGC</convert>
+    </widget>
+    <eLabel text="BER" position="1695,891" size="50,27" font="Next;17" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="5" />
+    <widget source="session.FrontendStatus" render="Label" position="1743,889" size="85,31" font="NextBold;19" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1">
+      <convert type="FrontendInfo">BER</convert>
+    </widget>
+    <widget source="session.CurrentService" render="Label" position="1397,942" size="215,30" font="Next;18" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="MetrixHDServiceInfo">VideoInfo</convert>
+    </widget>
+    <eLabel text="A" position="1685,942" size="30,30" font="NextBold;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget position="1685,942" size="30,30" font="NextBold;16" halign="center" valign="center" backgroundColor="transparent" transparent="1" zPosition="6" text="A" source="session.TunerInfo" render="FixedLabel" foregroundColor="nextAccent">
       <convert type="TunerInfo">TunerUseMask</convert>
       <convert type="ValueBitTest">1</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <eLabel position="1439,802" size="27,27" font="NextBold;16" halign="center" valign="center" backgroundColor="nextDock" transparent="1" zPosition="5" text="B" foregroundColor="nextTrack" />
-    <widget position="1439,802" size="27,27" font="NextBold;16" halign="center" valign="center" backgroundColor="transparent" transparent="1" zPosition="6" text="B" source="session.TunerInfo" render="FixedLabel" foregroundColor="nextAccent">
+    <eLabel text="B" position="1720,942" size="30,30" font="NextBold;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget position="1720,942" size="30,30" font="NextBold;16" halign="center" valign="center" backgroundColor="transparent" transparent="1" zPosition="6" text="B" source="session.TunerInfo" render="FixedLabel" foregroundColor="nextAccent">
       <convert type="TunerInfo">TunerUseMask</convert>
       <convert type="ValueBitTest">2</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <eLabel position="1468,802" size="27,27" font="NextBold;16" halign="center" valign="center" backgroundColor="nextDock" transparent="1" zPosition="5" text="C" foregroundColor="nextTrack" />
-    <widget position="1468,802" size="27,27" font="NextBold;16" halign="center" valign="center" backgroundColor="transparent" transparent="1" zPosition="6" text="C" source="session.TunerInfo" render="FixedLabel" foregroundColor="nextAccent">
+    <eLabel text="C" position="1755,942" size="30,30" font="NextBold;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget position="1755,942" size="30,30" font="NextBold;16" halign="center" valign="center" backgroundColor="transparent" transparent="1" zPosition="6" text="C" source="session.TunerInfo" render="FixedLabel" foregroundColor="nextAccent">
       <convert type="TunerInfo">TunerUseMask</convert>
       <convert type="ValueBitTest">4</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <eLabel position="1497,802" size="27,27" font="NextBold;16" halign="center" valign="center" backgroundColor="nextDock" transparent="1" zPosition="5" text="D" foregroundColor="nextTrack" />
-    <widget position="1497,802" size="27,27" font="NextBold;16" halign="center" valign="center" backgroundColor="transparent" transparent="1" zPosition="6" text="D" source="session.TunerInfo" render="FixedLabel" foregroundColor="nextAccent">
+    <eLabel text="D" position="1790,942" size="30,30" font="NextBold;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget position="1790,942" size="30,30" font="NextBold;16" halign="center" valign="center" backgroundColor="transparent" transparent="1" zPosition="6" text="D" source="session.TunerInfo" render="FixedLabel" foregroundColor="nextAccent">
       <convert type="TunerInfo">TunerUseMask</convert>
       <convert type="ValueBitTest">8</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <eLabel text="SNR" position="1410,844" size="55,28" font="Next;18" foregroundColor="nextMuted" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" />
-    <widget source="session.FrontendStatus" render="Progress" position="1475,854" size="196,8" zPosition="5" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0">
-      <convert type="FrontendInfo">SNR</convert>
-    </widget>
-    <widget source="session.FrontendStatus" render="Label" position="1678,844" size="92,28" zPosition="5" font="Next;19" foregroundColor="nextAccent" backgroundColor="nextDock" transparent="1" valign="center" halign="right">
-      <convert type="FrontendInfo">SNR</convert>
-    </widget>
-    <eLabel text="AGC" position="1410,881" size="55,28" font="Next;18" foregroundColor="nextMuted" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" />
-    <widget source="session.FrontendStatus" render="Progress" position="1475,891" size="196,8" zPosition="5" foregroundColor="nextGreen" backgroundColor="nextTrack" borderWidth="0">
-      <convert type="FrontendInfo">AGC</convert>
-    </widget>
-    <widget source="session.FrontendStatus" render="Label" position="1678,881" size="92,28" zPosition="5" font="Next;19" foregroundColor="nextGreen" backgroundColor="nextDock" transparent="1" valign="center" halign="right">
-      <convert type="FrontendInfo">AGC</convert>
-    </widget>
-    <eLabel text="BER" position="1410,918" size="60,28" font="Next;18" foregroundColor="nextMuted" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" />
-    <widget source="session.FrontendStatus" render="Label" position="1490,918" size="280,28" zPosition="5" font="Next;19" foregroundColor="nextText" backgroundColor="nextDock" transparent="1" valign="center" halign="right">
-      <convert type="FrontendInfo">BER</convert>
-    </widget>
-    <widget source="session.CurrentService" render="Label" position="1410,955" size="360,28" zPosition="7" font="Next;18" foregroundColor="nextAccent" backgroundColor="nextDock" transparent="1" valign="center" halign="center">
-      <convert type="MetrixHDServiceInfo">VideoInfo</convert>
-    </widget>
-    <eLabel text="REC" position="1410,994" size="52,22" font="Next;17" foregroundColor="nextTrack" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" halign="center" />
-    <widget source="session.RecordState" render="FixedLabel" position="1410,994" size="52,22" zPosition="5" font="Next;17" foregroundColor="red" backgroundColor="transparent" transparent="1" valign="center" text="REC" halign="center">
+    <eLabel text="REC" position="1397,975" size="65,30" font="Next;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget source="session.RecordState" render="FixedLabel" position="1397,975" size="65,30" zPosition="8" font="Next;17" foregroundColor="red" backgroundColor="transparent" transparent="1" valign="center" text="REC" halign="center">
       <convert type="ConditionalShowHide">Blink</convert>
     </widget>
-    <eLabel text="SUB" position="1468,994" size="52,22" font="Next;17" foregroundColor="nextTrack" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" halign="center" />
-    <widget source="session.CurrentService" render="FixedLabel" position="1468,994" size="52,22" zPosition="7" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="SUB" halign="center">
+    <eLabel text="SUB" position="1469,975" size="65,30" font="Next;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget source="session.CurrentService" render="FixedLabel" position="1469,975" size="65,30" zPosition="8" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="SUB" halign="center">
       <convert type="ServiceInfo">SubtitlesAvailable</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <eLabel text="TXT" position="1526,994" size="52,22" font="Next;17" foregroundColor="nextTrack" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" halign="center" />
-    <widget source="session.CurrentService" render="FixedLabel" position="1526,994" size="52,22" zPosition="7" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="TXT" halign="center">
+    <eLabel text="TXT" position="1541,975" size="65,30" font="Next;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget source="session.CurrentService" render="FixedLabel" position="1541,975" size="65,30" zPosition="8" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="TXT" halign="center">
       <convert type="ServiceInfo">HasTeletext</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <eLabel text="DD" position="1584,994" size="52,22" font="Next;17" foregroundColor="nextTrack" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" halign="center" />
-    <widget source="session.CurrentService" render="FixedLabel" position="1584,994" size="52,22" zPosition="7" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="DD" halign="center">
+    <eLabel text="DD" position="1613,975" size="65,30" font="Next;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget source="session.CurrentService" render="FixedLabel" position="1613,975" size="65,30" zPosition="8" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="DD" halign="center">
       <convert type="ServiceInfo">IsMultichannel</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <eLabel text="HBB" position="1642,994" size="52,22" font="Next;17" foregroundColor="nextTrack" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" halign="center" />
-    <widget source="session.CurrentService" render="FixedLabel" position="1642,994" size="52,22" zPosition="7" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="HBB" halign="center">
+    <eLabel text="HBB" position="1685,975" size="65,30" font="Next;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget source="session.CurrentService" render="FixedLabel" position="1685,975" size="65,30" zPosition="8" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="HBB" halign="center">
       <convert type="ServiceInfo">HasHBBTV</convert>
       <convert type="ConditionalShowHide" />
     </widget>
-    <eLabel text="CA" position="1700,994" size="52,22" font="Next;17" foregroundColor="nextTrack" backgroundColor="nextDock" transparent="1" valign="center" zPosition="5" halign="center" />
-    <widget source="session.CurrentService" render="FixedLabel" position="1700,994" size="52,22" zPosition="7" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="CA" halign="center">
+    <eLabel text="CA" position="1757,975" size="65,30" font="Next;17" foregroundColor="nextTrack" transparent="1" valign="center" zPosition="5" halign="center" />
+    <widget source="session.CurrentService" render="FixedLabel" position="1757,975" size="65,30" zPosition="8" font="Next;17" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" valign="center" text="CA" halign="center">
       <convert type="ServiceInfo">IsCrypted</convert>
       <convert type="ConditionalShowHide" />
-    </widget>
-    <widget source="session.Event_Now" render="Label" position="1152,937" size="64,30" font="NextBold;16" foregroundColor="nextAccent" backgroundColor="nextCard" transparent="1" valign="center" noWrap="1" zPosition="9">
-      <convert type="AIONextContext">percent</convert>
     </widget>
   </screen>
 </skin>

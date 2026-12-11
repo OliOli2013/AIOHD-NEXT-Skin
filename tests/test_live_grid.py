@@ -24,7 +24,7 @@ class LiveGridTests(unittest.TestCase):
   for f,n in [('skin_channelselection.xml','AIONextChannelLayout'),('skin_secondinfobar.xml','SecondInfoBar')]:
    a=E.parse(S/'skinfiles'/f).getroot().find("screen[@name='%s']"%n)
    self.assertEqual({e.text for e in a.findall("widget/convert[@type='AIONextEvent']")},{m+':'+str(i) for m in ['time','title'] for i in range(1,5)})
-  a=E.parse(S/'skinfiles/skin_infobar.xml').getroot().find('screen');self.assertEqual(len(a.findall("widget/convert[@type='AIONextContext']")),1)
+  a=E.parse(S/'skinfiles/skin_infobar.xml').getroot().find('screen');self.assertEqual([c.text for c in a.findall("widget/convert[@type='AIONextContext']")].count('percent'),1)
  def test_progress(self):
   a=ast.parse((C/'AIONextContext.py').read_text()); f=next(n for n in a.body if isinstance(n,ast.FunctionDef)); ns={};exec(compile(ast.Module(body=[f],type_ignores=[]),'test','exec'),ns);v=ns['event_percent'];self.assertEqual(v(100,60,130),50);self.assertEqual(v(100,60,100),0);self.assertIsNone(v(100,60,160));self.assertIsNone(v(100,0,100));self.assertIsNone(v(100,60,90))
  def test_profiles_and_palettes(self):
@@ -34,7 +34,7 @@ class LiveGridTests(unittest.TestCase):
    for mode in t.SURFACES:
     for key in t.PALETTES:
      t.apply_palette(str(p),key,mode);self.assertEqual(t.current_palette(str(p)),key);self.assertEqual(t.current_surface(str(p)),mode);self.assertFalse(t.apply_palette(str(p),key,mode))
-   t.apply_palette(str(p),'aurora','studio');self.assertEqual(p.read_bytes(),original)
+   t.apply_palette(str(p),'meridian','studio');self.assertEqual(p.read_bytes(),original)
  def test_updater_security(self):
   u=load('live_grid_updater',P/'updater.py');url=u.DOWNLOAD_PREFIX+'4.0.1-r0/enigma2-plugin-skins-aiohd-next_4.0.1-r0_all.ipk';cmd=u.installer_command(url,'sha256:'+'a'*64)
   self.assertNotIn('--no-check-certificate',cmd);self.assertNotIn('_create_unverified_context',(P/'updater.py').read_text());self.assertIn('sha256sum -c',cmd);self.assertIn('mktemp -d',cmd);self.assertEqual(subprocess.run(['sh','-n','-c',cmd]).returncode,0)

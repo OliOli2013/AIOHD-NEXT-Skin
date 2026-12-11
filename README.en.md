@@ -1,32 +1,31 @@
-# AIOHD NEXT 4.0 — Live Grid
+# AIOHD NEXT 5.0 Meridian
 
-**Test build 4.0.0-r0** · Full HD 1920×1080 · OpenATV / Python 3.
+**Receiver test build 5.0.0-r0** for OpenATV / Python 3, at 1920 × 1080.
 
-AIOHD NEXT modifications by Paweł Pawełek. Based on MetrixHD by iMaxxx / the OpenATV Team. Original licensing and attribution retained.
+![Meridian main menu with sample programme data](root/usr/share/enigma2/AIOHD/preview.png)
 
 [Polski](README.md) · [Changelog](CHANGELOG.md) · [Testing](TESTING.md)
 
-- Redesigned bottom TV dock with programme details, EPG progress percentage, next event, weather and DVB signal.
-- Channel browser with 528×297 preview, four upcoming events in separate time/title columns and three text sizes.
-- SecondInfoBar with a dedicated upcoming-events timeline; redesigned menu, EPG, event information, movie player and volume overlay.
-- Live Center extension: current service, EPG, signal when available, memory usage, root filesystem capacity and active recordings. Local refresh every five seconds only while visible.
-- Nine accent palettes and three surface profiles: Studio, OLED Black and Cinema Glass.
-- Weather Plugin first, then OpenATV/MetrixWeather in Auto mode; full-screen launcher is independent.
-- Official GitHub release updater with verified TLS, asset SHA-256 when provided by GitHub and explicit installation consent.
+- The TV dock gives the programme title, time remaining and next programme the central column. The compact InfoBar Lite uses a single strip.
+- The menu keeps the current programme visible alongside remote navigation. The channel list pairs a 528 × 297 TV preview with programme details and four upcoming broadcasts.
+- Single-station and graphical EPG, programme details, playback, volume, plugin browser, setup and Live Center use the Meridian design. The orbital artwork and DejaVu Serif display font are bundled.
+- Ten accent palettes work with Studio, OLED Black and Cinema Glass. The installer carries over the accent and surface from 4.0 and reads the saved channel-list size. Select **Meridian / Studio** for the look in the preview.
 
-## Installation
+## Install
 
-Back up settings and avoid installation during recording. Copy the IPK to `/tmp` and run:
+Copy the IPK to `/tmp` on an OpenATV receiver with `opkg`. Back up settings and wait for active recordings to finish.
 
 ```sh
-opkg install /tmp/enigma2-plugin-skins-aiohd-next_4.0.0-r0_all.ipk
+opkg install /tmp/enigma2-plugin-skins-aiohd-next_5.0.0-r0_all.ipk
 ```
 
-Select AIOHD and restart the GUI manually. Plugins → AIOHD NEXT — Style provides colour, surface, channel typography and weather settings. System bootlogo is not overwritten.
+Select **AIOHD** in the skin selector and restart the GUI. If AIOHD is already active, just restart the GUI. **Plugins → AIOHD NEXT — Style** controls the accent, surface, typography and weather. Select **MetrixHD** to return to the base skin.
 
-Dependencies: `enigma2`, `enigma2-plugin-skins-metrix-atv`, `python3-core`. OpenATV only, in accordance with the base skin licence. Physical receiver validation is still required.
+Dependencies are `enigma2`, `enigma2-plugin-skins-metrix-atv` and `python3-core`. Automated checks cover package and layout behaviour. Receiver testing is pending.
 
 ```sh
 python3 -m unittest discover -s tests -v
 python3 build.py
 ```
+
+AIOHD NEXT modifications by Paweł Pawełek. Based on MetrixHD by iMaxxx and the OpenATV Team. [Licence and attribution](LICENSE)

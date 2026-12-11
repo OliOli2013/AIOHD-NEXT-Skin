@@ -231,31 +231,31 @@
     <panel name="MovieSelection_left" />
   </screen>
   <screen name="MoviePlayer" position="0,0" size="1920,1080" title="Movie Player" flags="wfNoBorder" backgroundColor="transparent">
-    <eLabel position="60,760" size="1800,260" backgroundColor="nextDock" zPosition="-2" />
-    <eLabel position="90,760" size="120,3" backgroundColor="nextAccent" zPosition="1" />
-    <ePixmap pixmap="icons/movie_small.png" position="88,796" size="140,140" alphatest="blend" scale="1" zPosition="2" />
-    <widget source="session.CurrentService" render="Label" position="262,785" size="1340,54" font="NextBold;34" foregroundColor="nextText" backgroundColor="transparent" transparent="1" noWrap="1" zPosition="3">
+    <eLabel position="64,814" size="1792,208" backgroundColor="nextDock" zPosition="-3" cornerRadius="22" />
+    <ePixmap pixmap="meridian/play.png" position="93,854" size="91,91" alphatest="blend" zPosition="2" />
+    <eLabel position="212,840" size="1,154" backgroundColor="nextDivider" zPosition="1" />
+    <widget source="session.CurrentService" render="RunningText" position="245,833" size="1282,64" font="MeridianDisplay;44" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" options="movetype=running,direction=left,step=2,steptime=52,startdelay=2400,pause=1800,always=0,nowrap">
       <convert type="ServiceName">Name</convert>
     </widget>
-    <widget source="global.CurrentTime" render="Label" position="1620,785" size="210,54" font="Next;34" foregroundColor="nextAccent" backgroundColor="transparent" transparent="1" halign="right" zPosition="3">
+    <widget source="global.CurrentTime" render="Label" position="1550,839" size="272,56" font="Next;36" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1" halign="right">
       <convert type="ClockToText">Default</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="262,852" size="1558,48" font="Next;25" foregroundColor="nextMuted" backgroundColor="transparent" transparent="1" noWrap="1" zPosition="3">
+    <widget source="session.CurrentService" render="Label" position="245,904" size="1579,38" font="Next;23" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" noWrap="1">
       <convert type="MovieInfo">ShortDescription</convert>
     </widget>
-    <widget source="session.CurrentService" render="Progress" position="262,926" size="1558,10" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0" zPosition="3">
+    <widget source="session.CurrentService" render="Label" position="245,952" size="151,46" font="NextBold;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
       <convert type="ServicePosition">Position</convert>
     </widget>
-    <widget source="session.CurrentService" render="PositionGauge" position="262,922" size="1558,18" transparent="1" zPosition="4">
+    <widget source="session.CurrentService" render="Progress" position="414,971" size="937,6" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0" zPosition="5">
+      <convert type="ServicePosition">Position</convert>
+    </widget>
+    <widget source="session.CurrentService" render="PositionGauge" position="414,964" size="937,20" transparent="1" zPosition="4">
       <convert type="ServicePosition">Gauge</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="262,960" size="260,36" font="Next;25" foregroundColor="nextText" backgroundColor="transparent" transparent="1" zPosition="3">
-      <convert type="ServicePosition">Position</convert>
-    </widget>
-    <widget source="session.CurrentService" render="Label" position="930,960" size="260,36" font="Next;25" foregroundColor="nextMuted" backgroundColor="transparent" transparent="1" halign="center" zPosition="3">
+    <widget source="session.CurrentService" render="Label" position="1365,952" size="207,46" font="Next;23" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1">
       <convert type="ServicePosition">Length</convert>
     </widget>
-    <widget source="session.CurrentService" render="Label" position="1560,960" size="260,36" font="Next;25" foregroundColor="nextGold" backgroundColor="transparent" transparent="1" halign="right" zPosition="3">
+    <widget source="session.CurrentService" render="Label" position="1584,952" size="241,46" font="NextBold;23" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1">
       <convert type="ServicePosition">Remaining,Negate</convert>
     </widget>
   </screen>

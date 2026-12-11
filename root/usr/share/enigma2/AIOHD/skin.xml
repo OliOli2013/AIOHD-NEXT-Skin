@@ -2,7 +2,7 @@
 <skin>
   <!-- cf#_#start -->
   <!-- MetrixHD v2.5 by iMaxxx | optimized for openATV 4.0 -->
-  <!-- AIOHD NEXT 4.0.0 by Paweł Pawełek; based on MetrixHD by openATV Team   | NEXT 4.0.0 refined layout, 2026-11-27 -->
+  <!-- AIOHD NEXT Meridian 5.0.0 by Paweł Pawełek, based on MetrixHD by the openATV Team -->
   <!-- recommended to use with XPicons -->
   <!-- Explicitly, no one is allowed to use any version of the Skin with other team Images -->
   <!-- You can modify and redistribute it as long as you keep this license and the original author for the skin and all of your modifications -->
@@ -47,7 +47,7 @@
     <!-- MetrixColors - Foreground Service colorServicePseudoRecorded Channelselection layer a -->
     <color name="layer-a-channelselection-foreground-colorServiceStreamed" value="#00C3461B" />
     <!-- MetrixColors - Foreground Service colorServiceStreamed Channelselection layer a -->
-    <color name="layer-a-channelselection-progressbar" value="#0034D6CF" />
+    <color name="layer-a-channelselection-progressbar" value="#00D5EAA2" />
     <color name="layer-a-channelselection-progressbarborder" value="#001E789E" />
     <color name="layer-a-foreground" value="#00D8E3ED" />
     <!-- MetrixColors - Foreground layer a -->
@@ -55,9 +55,9 @@
     <!-- MetrixColors - Background layer a -->
     <color name="layer-a-selection-foreground" value="#00FFFFFF" />
     <!-- MetrixColors - Foreground layer a for selected items -->
-    <color name="layer-a-selection-background" value="#00195759" />
+    <color name="layer-a-selection-background" value="#00384735" />
     <!-- MetrixColors - Background layer a for selected items -->
-    <color name="layer-a-accent1" value="#0034D6CF" />
+    <color name="layer-a-accent1" value="#00D5EAA2" />
     <!-- MetrixColors - First accent layer a -->
     <color name="layer-a-accent2" value="#008FA7BE" />
     <!-- MetrixColors - Second accent layer a -->
@@ -65,9 +65,9 @@
     <!-- MetrixColors - First extended info layer a -->
     <color name="layer-a-extendedinfo2" value="#008FA7BE" />
     <!-- MetrixColors - Second extended info layer a -->
-    <color name="layer-a-progress" value="#0034D6CF" />
+    <color name="layer-a-progress" value="#00D5EAA2" />
     <!-- MetrixColors - Progress layer a -->
-    <color name="layer-a-underline" value="#0034D6CF" />
+    <color name="layer-a-underline" value="#00D5EAA2" />
     <!-- MetrixColors - color underline screen title text -->
     <color name="layer-b-foreground" value="#00D8E3ED" />
     <!-- MetrixColors - Foreground layer b -->
@@ -75,9 +75,9 @@
     <!-- MetrixColors - Background layer b -->
     <color name="layer-b-selection-foreground" value="#00FFFFFF" />
     <!-- MetrixColors - Foreground layer b for selected items -->
-    <color name="layer-b-selection-background" value="#00195759" />
+    <color name="layer-b-selection-background" value="#00384735" />
     <!-- MetrixColors - Background layer b for selected items -->
-    <color name="layer-b-accent1" value="#0034D6CF" />
+    <color name="layer-b-accent1" value="#00D5EAA2" />
     <!-- MetrixColors - First accent layer b -->
     <color name="layer-b-accent2" value="#008FA7BE" />
     <!-- MetrixColors - Second accent layer b -->
@@ -103,11 +103,11 @@
     <!-- MetrixColors - Graphical and Vertivcal EPG Event back color -->
     <color name="epg-event-now-foreground" value="#00FFFFFF" />
     <!-- MetrixColors - Graphical and Vertivcal EPG Event now font color -->
-    <color name="epg-event-now-background" value="#001E789E" />
+    <color name="epg-event-now-background" value="#00384735" />
     <!-- MetrixColors - Graphical and Vertivcal EPG Event now back color -->
     <color name="epg-event-selected-foreground" value="#00FFFFFF" />
     <!-- MetrixColors - Graphical and Vertivcal EPG Event selected font color -->
-    <color name="epg-event-selected-background" value="#0000A4D8" />
+    <color name="epg-event-selected-background" value="#00455D3D" />
     <!-- MetrixColors - Graphical and Vertivcal EPG Event selected back color -->
     <color name="epg-service-foreground" value="#00D8E3ED" />
     <!-- MetrixColors - Graphical and Vertivcal EPG Event font color -->
@@ -115,7 +115,7 @@
     <!-- MetrixColors - Graphical and Vertivcal EPG Service back color -->
     <color name="epg-service-now-foreground" value="#00FFFFFF" />
     <!-- MetrixColors - Graphical and Vertivcal EPG Servive now font color -->
-    <color name="epg-service-now-background" value="#001E789E" />
+    <color name="epg-service-now-background" value="#00384735" />
     <!-- MetrixColors - Graphical and Vertivcal EPG Servive now back color -->
     <color name="epg-timeline-foreground" value="#00FFD24A" />
     <!-- MetrixColors - Graphical and Vertivcal EPG timeline font color -->
@@ -147,17 +147,17 @@
     <!-- MetrixColors - Font color for selected menu item -->
     <color name="infobarbackground" value="#000B111A" />
     <!-- MetrixColors - Background color for infobar,moviebar -->
-    <color name="infobarprogress" value="#0034D6CF" />
+    <color name="infobarprogress" value="#00D5EAA2" />
     <!-- MetrixColors - Progressbar color for infobar,moviebar -->
     <color name="infobarfont1" value="#00F2F7FC" />
     <!-- MetrixColors - Font 1 color for infobar,moviebar -->
     <color name="infobarfont2" value="#00AFC0D1" />
     <!-- MetrixColors - Font 2 color for infobar,moviebar -->
-    <color name="infobaraccent1" value="#0034D6CF" />
+    <color name="infobaraccent1" value="#00D5EAA2" />
     <!-- MetrixColors - AccentFont 1 color for infobar,moviebar -->
     <color name="infobaraccent2" value="#008FA7BE" />
     <!-- MetrixColors - AccentFont 2 color for infobar,moviebar -->
-    <color name="scrollbarSlidercolor" value="#0034D6CF" />
+    <color name="scrollbarSlidercolor" value="#00D5EAA2" />
     <color name="scrollbarSliderbordercolor" value="#001E789E" />
     <color name="un18080911" value="#18080911" />
     <color name="un1c202b" value="#001c202b" />
@@ -188,15 +188,15 @@
     <color name="unffffff" value="#00ffffff" />
     <color name="nextBg" value="#000B111A" />
     <color name="nextCard" value="#00141E2A" />
-    <color name="nextText" value="#00F2F5FA" />
-    <color name="nextMuted" value="#00ADBACA" />
-    <color name="nextAccent" value="#0034D6CF" />
-    <color name="nextAccentDim" value="#00195759" />
+    <color name="nextText" value="#00F4F4ED" />
+    <color name="nextMuted" value="#00B4C3BC" />
+    <color name="nextAccent" value="#00D5EAA2" />
+    <color name="nextAccentDim" value="#00384735" />
     <color name="nextTrack" value="#002B3C4D" />
     <color name="nextGreen" value="#006BE3A2" />
     <color name="nextGold" value="#00F6C56C" />
     <color name="nextDivider" value="#00304456" />
-    <color name="nextSelection" value="#00007678" />
+    <color name="nextSelection" value="#00455D3D" />
     <color name="nextDock" value="#00141E2A" />
     <color name="nextCardHi" value="#00192330" />
   </colors>
@@ -269,6 +269,7 @@
     <alias name="VirtualKeyBoard" font="screen_text" size="42" height="45" />
     <font name="Next" filename="/usr/share/enigma2/AIOHD/fonts/AIONext-Regular.ttf" scale="100" />
     <font name="NextBold" filename="/usr/share/enigma2/AIOHD/fonts/AIONext-Bold.ttf" scale="100" />
+    <font name="MeridianDisplay" filename="/usr/share/enigma2/AIOHD/fonts/DejaVuSerif.ttf" scale="100" />
   </fonts>
   <subtitles>
     <sub name="Subtitle_TTX" font="Regular;45" shadowColor="#40101010" shadowOffset="4,4" borderWidth="4" />
@@ -407,6 +408,7 @@
     <parameter name="InformationColors" value="0x00ffffff,0x00ffffff,0x00ffffff,0x00cccccc,0x00cccccc,0x00ffffff,0x0000ffff" />
   </parameters>
   <!-- SKINFILES -->
+  <include filename="/usr/share/enigma2/AIOHD/skinfiles/skin_meridian.xml" />
   <include filename="/usr/share/enigma2/AIOHD/skinfiles/skin_unchecked.xml" />
   <include filename="/usr/share/enigma2/AIOHD/skinfiles/skin_templates.xml" />
   <include filename="/usr/share/enigma2/AIOHD/skinfiles/skin_design.xml" />

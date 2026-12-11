@@ -259,10 +259,10 @@
     <!--panel name="PVRState_3_ct" /-->
   </screen>
   <!-- graphical EPG Style -->
-  <screen name="GraphicalEPG" position="0,0" size="1920,1080" title="Electronic Program Guide" flags="wfNoBorder" backgroundColor="transparent">
+  <screen name="GraphicalEPG" position="0,0" size="1920,1080" title="Electronic Program Guide" flags="wfNoBorder" backgroundColor="nextBg">
     <panel name="GraphicalEPG_1" />
   </screen>
-  <screen name="GraphicalEPGPIG" position="0,0" size="1920,1080" title="Electronic Program Guide" flags="wfNoBorder" backgroundColor="transparent">
+  <screen name="GraphicalEPGPIG" position="0,0" size="1920,1080" title="Electronic Program Guide" flags="wfNoBorder" backgroundColor="nextBg">
     <panel name="GraphicalEPGPIG_1" />
   </screen>
   <!-- graphical EPG Style -->

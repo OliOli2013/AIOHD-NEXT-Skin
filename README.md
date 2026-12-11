@@ -1,41 +1,45 @@
-# AIOHD NEXT 4.0 — Live Grid
+# AIOHD NEXT 5.0 Meridian
 
-**Wersja testowa 4.0.0-r0** · Full HD 1920×1080 · OpenATV / Python 3
+Skórka Full HD 1920 × 1080 dla Enigma2 na OpenATV. Wersja do testów na odbiorniku **5.0.0-r0**.
 
-Autor modyfikacji: Paweł Pawełek. Baza: MetrixHD autorstwa iMaxxx / zespołu OpenATV. Zachowano oryginalną licencję i informacje o autorach.
+![Menu Meridian z przykładową audycją i wybraną pozycją](root/usr/share/enigma2/AIOHD/preview.png)
 
-[English](README.en.md) · [Historia zmian](CHANGELOG.md) · [Testy](TESTING.md) · [Wydanie](RELEASE-4.0.0.md)
+Podgląd menu z przykładowymi danymi. [English](README.en.md) · [Historia zmian](CHANGELOG.md) · [Testy](TESTING.md)
 
-## Live Grid
+## Co zobaczysz na ekranie
 
-- Nowy InfoBar: wszystkie moduły w dolnej strefie, bieżąca/następna audycja, opis, pasek i procent EPG, sygnał DVB oraz pogoda.
-- Lista kanałów: panel podglądu 528×297, cztery kolejne audycje z rozdzielonymi kolumnami czasu i tytułu, trzy rozmiary listy (18/15/14 wierszy, 10/9/8 w trybie dwuliniowym).
-- SecondInfoBar: pełny przewijany opis i osobna oś kolejnych audycji.
-- Główne menu oraz EPG: nawigacja po lewej, kontekst po prawej. Odświeżone okna informacji o wydarzeniach, odtwarzacza i głośności.
-- Live Center w menu rozszerzeń: bieżący kanał i EPG, dane DVB (jeśli dostępne), wykorzystanie RAM, miejsce w głównym systemie plików i aktywne nagrania. Lokalny odczyt co 5 sekund podczas wyświetlania okna.
-- Dziewięć akcentów: Aurora, Amber, Violet, Petrol, Copper, Jade, Sakura, Ice, Lime. Trzy tryby powierzchni: Studio, OLED Black, Cinema Glass (przezroczysty dock TV).
-- Pogoda: Auto korzysta najpierw z Weather Plugin, następnie z OpenATV / MetrixWeather. Launcher pełnego ekranu jest niezależny.
-- Aktualizacje: wyłącznie oficjalne GitHub Releases, TLS z weryfikacją certyfikatów i SHA-256, jeśli GitHub zwraca digest zasobu. Instalacja wyłącznie za zgodą użytkownika.
+- **Podczas oglądania** pasek pokazuje duży tytuł audycji, czas do końca i następną pozycję. Picon i numer kanału są po lewej. Zegar, pogoda i parametry odbioru mają osobną kolumnę. Tryb InfoBar Lite ogranicza widok do najważniejszych danych.
+- **W menu** nadal widać, co gra w tle. Karta z bieżącą audycją i opisem zaznaczonej funkcji sąsiaduje z listą obsługiwaną pilotem.
+- **Na liście kanałów** podgląd 16:9 ma 528 × 297 px. Pod nim mieszczą się opis audycji i cztery następne emisje. Rozmiary standardowy, duży i bardzo duży dają 18, 15 i 14 wierszy listy. W trybie dwuliniowym jest ich 10, 9 i 8. Siatka ma własny układ kafelków.
+- **W EPG** zmiana zaznaczenia w przewodniku jednej stacji aktualizuje kartę audycji. Graficzny EPG ma wspólny układ z wariantem z podglądem TV. Drugie INFO otwiera pełny opis i dalszy program.
+- **W ustawieniach wyglądu** znajdziesz dziesięć akcentów oraz powierzchnie Studio, OLED Black i Cinema Glass. Świeża instalacja otwiera się w kolorze Meridian. Przy aktualizacji z 4.0 instalator odtwarza poprzedni akcent i powierzchnię. Wtyczka nadal obsługuje pogodę, a Live Center pokazuje stan tunera.
+- Motyw orbitalny tworzą małe lokalne grafiki. Tytuły korzystają z dołączonej czcionki DejaVu Serif z polskimi znakami.
 
-## Pobieranie i instalacja
+## Instalacja na tunerze
 
-**Do testów:** [AIOHD NEXT Live Grid 4.0.0-r0 (IPK)](https://github.com/OliOli2013/AIOHD-NEXT-Skin/releases/download/4.0.0/enigma2-plugin-skins-aiohd-next_4.0.0-r0_all.ipk). To paczka testowa, niezależnie od etykiety „Latest” na GitHubie. [Starsze wydania](https://github.com/OliOli2013/AIOHD-NEXT-Skin/releases).
+Użyj obrazu OpenATV z menedżerem `opkg`. Zależności pakietu to `enigma2`, `enigma2-plugin-skins-metrix-atv` i `python3-core`. Jeśli MetrixATV nie jest zainstalowany, `opkg` musi mieć dostęp do właściwego feedu obrazu. Przed aktualizacją zrób kopię ustawień i poczekaj na zakończenie trwających nagrań.
 
-Najpierw wykonaj kopię ustawień, nie instaluj podczas nagrania. Przenieś IPK do `/tmp` odbiornika i wykonaj:
+1. Skopiuj IPK do `/tmp` przez SFTP lub FTP.
+2. W terminalu tunera uruchom poniższe polecenie.
 
 ```sh
-opkg install /tmp/enigma2-plugin-skins-aiohd-next_4.0.0-r0_all.ipk
+opkg install /tmp/enigma2-plugin-skins-aiohd-next_5.0.0-r0_all.ipk
 ```
 
-Wybierz AIOHD w selektorze skina. Restart GUI wykonaj ręcznie. Wtyczki → AIOHD NEXT — Style pozwala zmieniać paletę, tryb powierzchni, wielkość listy i pogodę. Zmiana stylu wymaga restartu GUI. Pakiet nie podmienia systemowego bootlogo.
+3. W selektorze skórek wybierz **AIOHD** i zrestartuj interfejs graficzny. Jeśli AIOHD był już aktywny, wystarczy restart GUI.
+4. Wygląd zmienisz w **Wtyczki → AIOHD NEXT — Style**. Jeśli po aktualizacji z 4.0 chcesz kolor z powyższej ilustracji, wybierz **Meridian** i **Studio**, zapisz i zrestartuj GUI.
 
-Zależności: `enigma2`, `enigma2-plugin-skins-metrix-atv`, `python3-core`. Pozostałe odziedziczone ekrany mogą wymagać odpowiednich wtyczek. Projekt przeznaczony dla OpenATV zgodnie z licencją bazy. Nie deklarujemy potwierdzonej zgodności z innymi image ani z wszystkimi wydaniami OpenATV.
+Aby wrócić do poprzedniego wyglądu, wybierz **MetrixHD** w selektorze i zrestartuj GUI. [Wydanie 4.0.0](https://github.com/OliOli2013/AIOHD-NEXT-Skin/releases/tag/4.0.0) zawiera poprzednią wersję AIOHD.
 
-## Budowanie
+## Budowanie paczki
 
 ```sh
 python3 -m unittest discover -s tests -v
 python3 build.py
+cd dist
+sha256sum -c enigma2-plugin-skins-aiohd-next_5.0.0-r0_all.ipk.sha256
 ```
 
-Wyniki: `dist/`. Testy statyczne nie zastępują fizycznego testu odbiornika. Wydanie testowe, nie oznaczać jako stabilne przed weryfikacją.
+Wynikiem są IPK i plik SHA-256 w katalogu `dist/`. Ten sam proces działa w GitHub Actions. Aktualizator w tunerze śledzi oficjalne GitHub Releases. Gałąź roboczą instaluje się z lokalnej paczki.
+
+Modyfikacje AIOHD NEXT przygotował Paweł Pawełek. Baza MetrixHD jest dziełem iMaxxx i zespołu OpenATV. Projekt jest przeznaczony dla OpenATV zgodnie z licencją bazy. [Licencja i autorzy](LICENSE)
