@@ -8,10 +8,9 @@
     <widget name="list" position="94,200" size="1060,744" listMarginLeft="14" listMarginRight="20" scrollbarMode="showOnDemand" fieldMargins="10" itemsDistances="2" progressbarHeight="12" progressBarWidth="120" progressbarBorderWidth="0" colorServiceRecorded="layer-a-channelselection-foreground-colorServiceRecorded" colorServicePseudoRecorded="layer-a-channelselection-foreground-colorServicePseudoRecorded" colorServiceStreamed="layer-a-channelselection-foreground-colorServiceStreamed" colorServiceDescription="nextMuted" colorServiceDescriptionSelected="#00FFFFFF" colorEventProgressbar="nextAccent" colorEventProgressbarBorder="nextTrack" colorEventProgressbarBorderSelected="#000B111A" foregroundColorServiceNotAvail="#00687986" serviceItemHeight="62" serviceNumberFont="Next;30" serviceNameFont="NextBold;38" serviceInfoFont="Next;30" progressInfoFont="Next;19" transparent="0" backgroundColor="nextCard" foregroundColor="nextText" backgroundColorSelected="nextSelection" foregroundColorSelected="#00FFFFFF" zPosition="6" colorEventProgressbarSelected="#00FFFFFF" />
     <eLabel position="1244,201" size="554,306" backgroundColor="nextTrack" zPosition="-1" cornerRadius="12" />
     <widget source="session.VideoPicture" render="Pig" position="1257,206" size="528,297" zPosition="5" backgroundColor="#ff000000" />
-    <widget source="ServiceEvent" render="Picon" position="1218,520" size="82,48" alphatest="blend" scale="1" transparent="1" zPosition="6">
-      <convert type="ServiceName">Reference</convert>
-    </widget>
-    <widget source="ServiceEvent" render="Label" position="1314,516" size="505,52" font="NextBold;27" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
+    <widget source="ServiceEvent" render="AIOServicePicon" position="1218,520" size="82,48" alphatest="blend" scale="1" transparent="1" zPosition="6" role="logo">
+      </widget>
+    <widget source="ServiceEvent" render="Label" position="1314,516" size="437,52" font="NextBold;27" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
       <convert type="ServiceName">Name</convert>
     </widget>
     <widget source="ServiceEvent" render="RunningText" position="1218,575" size="600,45" font="MeridianDisplay;30" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" options="movetype=running,direction=left,step=2,steptime=52,startdelay=2400,pause=1800,always=0,nowrap">
@@ -73,18 +72,101 @@
 from Plugins.Extensions.AIONextStyle.channel import configure_channel_list
 configure_channel_list(self)
 </applet>
+    <widget position="1768,518" size="48,48" source="ServiceEvent" render="AIOServicePicon" role="type" alphatest="blend" transparent="1" zPosition="6" />
   </screen>
-  <screen name="ChannelSelectionDefault" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder" backgroundColor="nextBg" label="AIOHD NEXT">
+  <screen name="AIONextChannelFocus">
+    <panel name="MeridianMasthead" />
+    <widget source="Title" render="Label" position="72,91" size="1092,79" font="MeridianDisplay;52" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1" />
+    <eLabel position="72,184" size="1104,776" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <eLabel position="1192,184" size="656,776" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
+    <widget name="list" position="94,200" size="1060,744" listMarginLeft="14" listMarginRight="20" scrollbarMode="showOnDemand" fieldMargins="10" itemsDistances="2" progressbarHeight="12" progressBarWidth="120" progressbarBorderWidth="0" colorServiceRecorded="layer-a-channelselection-foreground-colorServiceRecorded" colorServicePseudoRecorded="layer-a-channelselection-foreground-colorServicePseudoRecorded" colorServiceStreamed="layer-a-channelselection-foreground-colorServiceStreamed" colorServiceDescription="nextMuted" colorServiceDescriptionSelected="#00FFFFFF" colorEventProgressbar="nextAccent" colorEventProgressbarBorder="nextTrack" colorEventProgressbarBorderSelected="#000B111A" foregroundColorServiceNotAvail="#00687986" serviceItemHeight="62" serviceNumberFont="Next;30" serviceNameFont="NextBold;38" serviceInfoFont="Next;30" progressInfoFont="Next;19" transparent="0" backgroundColor="nextCard" foregroundColor="nextText" backgroundColorSelected="nextSelection" foregroundColorSelected="#00FFFFFF" zPosition="6" colorEventProgressbarSelected="#00FFFFFF" />
+    <widget source="ServiceEvent" render="AIOServicePicon" position="1220,214" size="177,106" alphatest="blend" scale="1" transparent="1" zPosition="6" role="logo">
+      </widget>
+    <widget source="ServiceEvent" render="Label" position="1421,241" size="390,60" font="NextBold;28" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="ServiceName">Name</convert>
+    </widget>
+    <widget source="ServiceEvent" render="RunningText" position="1222,353" size="592,61" font="MeridianDisplay;36" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" options="movetype=running,direction=left,step=2,steptime=52,startdelay=2400,pause=1800,always=0,nowrap">
+      <convert type="AIONextContext">title</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Progress" position="1222,432" size="592,8" foregroundColor="nextAccent" backgroundColor="nextTrack" borderWidth="0" zPosition="5">
+      <convert type="EventTime">Progress</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1218,452" size="90,30" font="Next;22" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="EventTime">StartTime</convert>
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1316,452" size="244,30" font="Next;20" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" halign="center">
+      <convert type="EventTime">Remaining</convert>
+      <convert type="RemainingToText" />
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1566,452" size="86,30" font="NextBold;19" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" halign="right">
+      <convert type="AIONextContext">percent</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1698,452" size="120,30" font="Next;22" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" noWrap="1" halign="right">
+      <convert type="EventTime">EndTime</convert>
+      <convert type="ClockToText">Default</convert>
+    </widget>
+    <widget source="ServiceEvent" render="RunningText" position="1222,504" size="592,163" font="Next;24" foregroundColor="nextMuted" transparent="1" valign="top" zPosition="6" options="movetype=swimming,direction=top,step=1,steptime=70,startdelay=3200,pagedelay=2800,pagelength=142,always=0,wrap">
+      <convert type="EventName">FullDescription</convert>
+    </widget>
+    <eLabel position="1222,685" size="592,1" backgroundColor="nextDivider" zPosition="1" />
+    <eLabel text="EPG   /   +4" position="1222,693" size="592,44" font="NextBold;20" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
+    <widget source="ServiceEvent" render="Label" position="1252,741" size="88,43" font="NextBold;23" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="AIONextEvent">time:1</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1350,741" size="466,43" font="Next;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="AIONextEvent">title:1</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1252,790" size="88,43" font="NextBold;23" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="AIONextEvent">time:2</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1350,790" size="466,43" font="Next;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="AIONextEvent">title:2</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1252,839" size="88,43" font="NextBold;23" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="AIONextEvent">time:3</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1350,839" size="466,43" font="Next;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="AIONextEvent">title:3</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1252,888" size="88,43" font="NextBold;23" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="AIONextEvent">time:4</convert>
+    </widget>
+    <widget source="ServiceEvent" render="Label" position="1350,888" size="466,43" font="Next;23" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" noWrap="1">
+      <convert type="AIONextEvent">title:4</convert>
+    </widget>
+    <widget source="session.AIONextWeatherIcon" render="AIONextWeatherPixmap" position="1310,109" size="48,48" transparent="1" zPosition="6" />
+    <widget source="session.AIONextWeatherCity" render="Label" position="1372,98" size="280,35" font="NextBold;22" foregroundColor="nextText" transparent="1" valign="center" zPosition="6" halign="left" noWrap="1" />
+    <widget source="session.AIONextWeatherCondition" render="Label" position="1372,132" size="280,29" font="Next;18" foregroundColor="nextMuted" transparent="1" valign="center" zPosition="6" halign="left" noWrap="1" />
+    <widget source="session.AIONextWeatherTemp" render="Label" position="1666,104" size="181,54" font="NextBold;32" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" halign="right" noWrap="1" />
+    <panel name="MeridianKeys" />
+    <applet type="onLayoutFinish">
+from Plugins.Extensions.AIONextStyle.channel import configure_channel_list
+configure_channel_list(self)
+</applet>
+    <widget position="1422,208" size="32,32" source="ServiceEvent" render="AIOServicePicon" role="type" alphatest="blend" transparent="1" zPosition="6" />
+    <widget position="1468,205" size="340,38" source="ServiceEvent" render="Label" font="NextBold;20" foregroundColor="nextAccent" transparent="1" zPosition="6" valign="center" noWrap="1">
+      <convert type="AIOServiceType" />
+    </widget>
+    <eLabel position="1225,757" size="10,10" backgroundColor="nextAccent" zPosition="4" cornerRadius="5" />
+    <eLabel position="1225,806" size="10,10" backgroundColor="nextAccent" zPosition="4" cornerRadius="5" />
+    <eLabel position="1225,855" size="10,10" backgroundColor="nextAccent" zPosition="4" cornerRadius="5" />
+    <eLabel position="1225,904" size="10,10" backgroundColor="nextAccent" zPosition="4" cornerRadius="5" />
+  </screen>
+  <screen name="ChannelSelectionDefault" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder" backgroundColor="nextBg" label="AIOHD · TV" base="ChannelSelection">
     <panel name="AIONextChannelLayout" />
+  </screen>
+  <screen name="ChannelSelectionFocus" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder" backgroundColor="nextBg" label="AIOHD · Focus" base="ChannelSelection">
+    <panel name="AIONextChannelFocus" />
   </screen>
   <screen name="ChannelSelectionPIG" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder" backgroundColor="nextBg" label="AIOHD NEXT">
     <panel name="AIONextChannelLayout" />
   </screen>
   <screen name="ChannelSelectionFull" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder" backgroundColor="nextBg" label="AIOHD NEXT">
-    <panel name="AIONextChannelLayout" />
+    <panel name="AIONextChannelFocus" />
   </screen>
   <screen name="ChannelSelectionGrid" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder" backgroundColor="nextBg" label="AIOHD NEXT">
-    <panel name="AIONextChannelLayout" />
+    <panel name="AIONextChannelFocus" />
   </screen>
   <screen name="ChannelSelection" position="0,0" size="1920,1080" title="Channel Selection" flags="wfNoBorder" backgroundColor="nextBg">
     <panel name="AIONextChannelLayout" />

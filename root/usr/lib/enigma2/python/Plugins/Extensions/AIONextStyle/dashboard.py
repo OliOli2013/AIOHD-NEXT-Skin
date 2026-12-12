@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
 """Read-only live receiver information; no external processes, no network."""
-from time import time, strftime, localtime
+from time import time, monotonic, strftime, localtime
 from os import statvfs
-from enigma import eTimer
+from enigma import eTimer, gRGB
+from skin import colors
+from Components.Sources.CanvasSource import CanvasSource
+from .telemetry import History, INTERVAL, cpu_snapshot, net_snapshot, read, load_percent, rates, signal_values, scale
+from .charts import gauge, palette, plot
 from Screens.Screen import Screen
 from Components.Label import Label
 from Components.ActionMap import ActionMap
@@ -50,80 +54,144 @@ class AIONextDashboard(Screen):
 
     def __init__(self, session):
         Screen.__init__(self, session)
-        for name in ('clock', 'channel', 'event', 'next', 'signal', 'system', 'media'):
+        for name in ('clock', 'channel', 'event', 'next', 'signal', 'system', 'media', 'mode',
+                     'primaryA', 'primaryB', 'network', 'rx', 'tx', 'maxRate', 'midRate',
+                     'cpu', 'ram', 'disk', 'serviceTitle', 'systemTitle', 'now1', 'now2'):
             self[name] = Label('—')
-        self['hint'] = Label(tr('EXIT / Zamknij     •     OK / Odśwież     •     Dane aktualizowane co 5 sekund', 'EXIT / Close     •     OK / Refresh     •     Data refreshes every 5 seconds'))
+        for name in ('signalPlot', 'trafficPlot', 'cpuRing', 'ramRing', 'diskRing'):
+            self[name] = CanvasSource()
+        self['hint'] = Label(tr('OK   Odśwież        EXIT   Zamknij        •        Historia z ostatnich 120 s        •        Pomiar co 2 s',
+                                'OK   Refresh        EXIT   Close        •        Last 120 seconds        •        Sample every 2 seconds'))
+        self['network'].setText(tr('Sieć tunera', 'Receiver traffic'))
+        self['serviceTitle'].setText(tr('Teraz na antenie', 'Now playing'))
+        self['systemTitle'].setText(tr('Zasoby odbiornika', 'Receiver resources'))
+        for key in ('now1', 'now2'):
+            self[key].setText(tr('teraz', 'now'))
         self['actions'] = ActionMap(['OkCancelActions'], {'cancel': self.close, 'ok': self.refresh}, -1)
         self.timer = eTimer()
+        self.connection = None
         try:
             self.connection = self.timer.timeout.connect(self.refresh)
         except AttributeError:
             self.timer.callback.append(self.refresh)
-        self.onShown.append(self.start)
+        self.onShow.append(self.start)
         self.onHide.append(self.stop)
-        self.onClose.append(self.stop)
+        self.onClose.append(self.shutdown)
 
     def start(self):
+        self.trace, self.traffic = History(), History()
+        self.previous_cpu = self.previous_net = self.last_tick = self.source_id = None
+        self.colors = palette({key: colors[key].argb() if key in colors else default for key, default in (
+            ('nextCard', 0x141E2A), ('nextTrack', 0x2B3C4D), ('nextAccent', 0xD5EAA2))})
+        for i, key in enumerate(('primaryA', 'primaryB', 'rx', 'tx')):
+            if self[key].instance is not None:
+                self[key].instance.setForegroundColor(gRGB(self.colors[2 + i % 2]))
         self.refresh()
-        self.timer.start(5000, False)
+        self.timer.start(INTERVAL * 1000, False)
 
     def stop(self):
         self.timer.stop()
 
-    def refresh(self):
-        self['clock'].setText(strftime('%d.%m.%Y  %H:%M'))
-        channel = event = next_event = signal = '—'
+    def shutdown(self):
+        self.stop()
+        if self.connection is not None:
+            self.connection = None
+        elif hasattr(self.timer, 'callback') and self.refresh in self.timer.callback:
+            self.timer.callback.remove(self.refresh)
+
+    def service_info(self):
+        nav = self.session.nav
+        service = info = source_id = None
+        channel = event = following = '—'
         try:
-            service = self.session.nav.getCurrentService()
-            if service is not None:
-                info = service.info()
-                if info is not None:
-                    channel = info.getName() or '—'
-                    current = info.getEvent(0)
-                    if current:
-                        event = current.getEventName() or '—'
-                        duration = current.getDuration()
-                        if duration > 0:
-                            remaining = max(0, int((current.getBeginTime() + duration - time()) / 60))
-                            event += '\n' + tr('Pozostało: %d min', 'Remaining: %d min') % remaining
-                    following = info.getEvent(1)
-                    if following:
-                        next_event = strftime('%H:%M', localtime(following.getBeginTime())) + '  ' + following.getEventName()
-                frontend = service.frontendInfo()
-                if frontend is not None:
-                    data = {}
-                    try:
-                        result = frontend.getFrontendStatus(data)
-                    except TypeError:
-                        result = frontend.getFrontendStatus()
-                    if isinstance(result, dict):
-                        data = result
-                    if not isinstance(data, dict):
-                        data = {}
-                    # Frontend status SNR/AGC are native 16-bit values when available.
-                    fields = []
-                    for key, alias, title in (('tuner_signal_quality', 'snr', 'SNR'), ('tuner_signal_power', 'agc', 'AGC'), ('tuner_bit_error_rate', 'ber', 'BER')):
-                        v = data.get(key, data.get(alias))
-                        if isinstance(v, int) and v >= 0:
-                            fields.append('%s   %s' % (title, str(v) if key == 'ber' else '%d%%' % min(100, v * 100 // 65535)))
-                    if fields:
-                        signal = '\n'.join(fields)
-        except Exception:
+            service = nav.getCurrentService()
+            ref = nav.getCurrentlyPlayingServiceReference()
+            if ref:
+                source_id = hash(ref.toString())
+            info = service and service.info()
+            if info:
+                channel = info.getName() or channel
+                current = info.getEvent(0)
+                if current:
+                    event = current.getEventName() or event
+                    duration = current.getDuration()
+                    if duration > 0:
+                        remaining = max(0, int((current.getBeginTime() + duration - time()) / 60))
+                        event += tr('   ·   %d min do końca', '   ·   %d min left') % remaining
+                nxt = info.getEvent(1)
+                if nxt:
+                    following = strftime('%H:%M', localtime(nxt.getBeginTime())) + '   ' + (nxt.getEventName() or '—')
+        except (AttributeError, RuntimeError, TypeError, ValueError, OSError, OverflowError):
             pass
         self['channel'].setText(channel)
         self['event'].setText(event)
-        self['next'].setText(next_event)
-        self['signal'].setText(signal if signal != '—' else tr('Brak danych DVB / IPTV', 'No DVB signal data / IPTV'))
+        self['next'].setText(following)
+        data = {}
         try:
-            used, total = memory_snapshot()
-            free, capacity = disk_snapshot('/')
-            system = 'RAM   %d / %d MiB\nFLASH / ROOT   %.1f / %.1f GiB %s' % (used, total, free, capacity, tr('wolne', 'free'))
-        except (OSError, ValueError, KeyError, IndexError):
-            system = tr('Dane niedostępne', 'Data unavailable')
-        self['system'].setText(system)
+            fe = service and service.frontendInfo()
+            if fe:
+                try:
+                    status = fe.getFrontendStatus()
+                except TypeError:
+                    status = fe.getFrontendStatus(data)
+                if isinstance(status, dict):
+                    data = status
+        except (AttributeError, TypeError, RuntimeError, OSError):
+            pass
+        return source_id, signal_values(data)
+
+    def refresh(self):
+        self['clock'].setText(strftime('%d.%m.%Y  %H:%M:%S'))
+        identity, (snr, agc, ber) = self.service_info()
+        tick = monotonic()
+        seconds = tick - self.last_tick if self.last_tick is not None else 0
+        # The OK button can refresh EPG text without distorting the sample interval.
+        if self.last_tick is not None and seconds < INTERVAL * 0.8:
+            return
+        cpu_data, net_data = read(cpu_snapshot), read(net_snapshot)
+        cpu = load_percent(self.previous_cpu, cpu_data)
+        rx, tx = rates(self.previous_net, net_data, seconds)
+        self.previous_cpu, self.previous_net, self.last_tick = cpu_data, net_data, tick
+        used, total = read(memory_snapshot) or (None, None)
+        free, capacity = read(lambda: disk_snapshot('/')) or (None, None)
+        ram = round(100 * used / total) if total else None
+        disk = max(0, min(100, round(100 * (1 - free / capacity)))) if capacity else None
+        self['system'].setText('RAM   %d / %d MiB' % (used, total) if total else 'RAM   —')
+        storage = (tr('Root   %.1f GiB wolne', 'Root   %.1f GiB free') % free) if capacity else 'Root   —'
         try:
             count = len(self.session.nav.getRecordings())
-            media = tr('Nagrania aktywne: %d', 'Active recordings: %d') % count
-        except Exception:
-            media = '—'
-        self['media'].setText(media)
+            storage += tr('     •     Aktywne nagrania  %d', '     •     Recordings  %d') % count
+        except (AttributeError, RuntimeError, TypeError):
+            pass
+        self['media'].setText(storage)
+        for i, (key, value) in enumerate((('cpu', cpu), ('ram', ram), ('disk', disk))):
+            self[key].setText(percent(value))
+            gauge(self[key + 'Ring'], value, self.colors, i)
+
+        dvb = snr is not None or agc is not None
+        if self.source_id != (identity, dvb):
+            self.trace.items.clear()
+            self.source_id = (identity, dvb)
+        a, b = (snr, agc) if dvb else (cpu, ram)
+        self.trace.append(tick, a, b)
+        self['mode'].setText(tr('Sygnał DVB', 'DVB signal') if dvb else tr('Obciążenie', 'System load'))
+        self['primaryA'].setText(('SNR   ' if dvb else 'CPU   ') + percent(a))
+        self['primaryB'].setText(('AGC   ' if dvb else 'RAM   ') + percent(b))
+        summary = 'BER   ' + ('—' if ber is None else str(ber))
+        if self['mode'].instance is None:  # compact fallback on other skins
+            summary = 'SNR   %s\nAGC   %s\n%s' % (percent(snr), percent(agc), summary)
+        self['signal'].setText(summary if dvb else tr('Brak danych DVB', 'No DVB data'))
+        plot(self['signalPlot'], self.trace.items, tick, 100, self.colors)
+
+        self.traffic.append(tick, rx, tx)
+        peak = scale(self.traffic.items)
+        self['maxRate'].setText('%g' % peak)
+        self['midRate'].setText('%g' % (peak / 2))
+        for key, value in (('rx', rx), ('tx', tx)):
+            rate = '—' if value is None else '%.2f' % value
+            self[key].setText('%s   %s Mb/s' % (key.upper(), rate))
+        plot(self['trafficPlot'], self.traffic.items, tick, peak, self.colors)
+
+
+def percent(value):
+    return '—' if value is None else '%d%%' % value

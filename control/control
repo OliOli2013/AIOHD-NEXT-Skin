@@ -1,5 +1,5 @@
 Package: enigma2-plugin-skins-aiohd-next
-Version: 5.0.0-r0
+Version: 5.1.0-r0
 Section: skins
 Priority: optional
 Architecture: all
@@ -7,5 +7,5 @@ Maintainer: Paweł Pawełek <aio-iptv@wp.pl>
 Depends: enigma2, enigma2-plugin-skins-metrix-atv, python3-core
 Conflicts: enigma2-plugin-skins-aiohd
 Replaces: enigma2-plugin-skins-aiohd
-Description: AIOHD NEXT Meridian, Full HD skin for OpenATV / Python 3 (test build)
- Live TV dock and native programme guide with Meridian graphics and selectable palettes.
+Description: AIOHD NEXT Meridian Pulse, Full HD skin for OpenATV / Python 3 (test build)
+ Pulse and Orbit channel views, local service picons and live receiver charts.

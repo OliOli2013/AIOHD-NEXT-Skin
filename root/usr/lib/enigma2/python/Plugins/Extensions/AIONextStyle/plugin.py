@@ -7,11 +7,12 @@ from Screens.Console import Console
 from Components.ActionMap import ActionMap
 from Components.ConfigList import ConfigListScreen
 from Components.Label import Label
-from Components.config import ConfigSelection, ConfigYesNo, getConfigListEntry, configfile
+from Components.config import ConfigSelection, ConfigYesNo, getConfigListEntry, config, configfile
 from threading import Thread
 from twisted.internet import reactor
 from .theme import PALETTE_CHOICES, current_palette, current_surface, apply_palette, apply_list_size
 from .settings import settings, tr
+from .views import supported, apply_view
 from .weather import weather_plugins, preferred_weather_key, open_weather, start_weather_sources
 from .updater import CURRENT_PACKAGE_VERSION, fetch_latest, installer_command, installed_version
 
@@ -21,7 +22,7 @@ TEMPLATES_PATH = SKIN_DIR + '/skinTemplates.xml'
 
 
 class AIONextStyle(Screen, ConfigListScreen):
-    skin = '''<screen name="AIONextStyle" position="center,center" size="1360,800" title="AIOHD NEXT Meridian 5.0.0" backgroundColor="#000B111A">
+    skin = '''<screen name="AIONextStyle" position="center,center" size="1360,800" title="AIOHD NEXT Meridian Pulse 5.1.0" backgroundColor="#000B111A">
       <eLabel position="0,0" size="1360,6" backgroundColor="#0034D6CF" />
       <widget name="heading" position="44,30" size="1272,56" font="Regular;36" foregroundColor="#00F2F5FA" backgroundColor="#000B111A" />
       <widget name="config" position="44,122" size="1272,336" itemHeight="48" font="Regular;30" backgroundColor="#00141E2A" foregroundColor="#00F2F5FA" backgroundColorSelected="#00007678" foregroundColorSelected="#00FFFFFF" scrollbarMode="showOnDemand" />
@@ -39,7 +40,7 @@ class AIONextStyle(Screen, ConfigListScreen):
 
     def __init__(self, session):
         Screen.__init__(self, session)
-        self.setTitle('AIOHD NEXT Meridian %s' % CURRENT_PACKAGE_VERSION.split('-')[0])
+        self.setTitle('AIOHD NEXT Meridian Pulse %s' % CURRENT_PACKAGE_VERSION.split('-')[0])
         self['heading'] = Label(tr('AIOHD NEXT — wygląd i pogoda', 'AIOHD NEXT — appearance and weather'))
         self['key_red'] = Label(tr('Anuluj', 'Cancel'))
         self['key_green'] = Label(tr('Zapisz', 'Save'))
@@ -73,9 +74,34 @@ class AIONextStyle(Screen, ConfigListScreen):
         if default and default not in [key for key, name in choices]:
             choices.append((default, tr('Poprzednio wybrana — niedostępna', 'Previously selected — unavailable')))
         self.weatherPlugin = ConfigSelection(default=default if default in [key for key, name in choices] else choices[0][0], choices=choices)
-        ConfigListScreen.__init__(self, [
+        entries = [
             getConfigListEntry(tr('Kolor przewodni', 'Accent colour'), self.palette),
             getConfigListEntry(tr('Tryb powierzchni', 'Surface mode'), self.surface),
+        ]
+        self.view = None
+        available = supported(config)
+        if 'pulse' in available or 'orbit' in available:
+            labels = {
+                'pulse': tr('Pulse · 7 wierszy + TV', 'Pulse · 7 rows + TV'),
+                'orbit': tr('Orbit · 3 × 3 + EPG', 'Orbit · 3 × 3 + EPG'),
+                'classic': tr('Klasyczny', 'Classic'), 'double': tr('Dwie linie', 'Two lines'),
+                'legacy': tr('Starszy tryb OpenATV', 'OpenATV legacy'),
+            }
+            self.view = ConfigSelection(default='keep', choices=[
+                ('keep', tr('Zachowaj bieżący', 'Keep current'))] + [(k, labels[k]) for k in available])
+            self.icons = ConfigSelection(default='auto', choices=[
+                ('auto', tr('Według widoku', 'Follow view')),
+                ('both', tr('Logo i typ usługi', 'Logo and service type')),
+                ('logos', tr('Tylko logo', 'Logos only')),
+                ('types', tr('Tylko typ usługi', 'Service types only')),
+                ('off', tr('Wyłączone', 'Off'))])
+            entries.extend([
+                getConfigListEntry(tr('Widok kanałów', 'Channel view'), self.view),
+                getConfigListEntry(tr('Pikony na liście', 'List picons'), self.icons)])
+            self['description'].setText(tr(
+                'Pulse pokazuje bieżącą i kolejną audycję obok podglądu TV. Orbit łączy dziewięć kafli z opisem i planem emisji.\n\nOba widoki domyślnie włączają logo i typ usługi. Rozmiar czcionki dotyczy klasycznych list. Zapisz i zrestartuj GUI.',
+                'Pulse shows now and next alongside live TV. Orbit pairs nine tiles with programme details and a timeline.\n\nBoth views enable logos and service types by default. Font size applies to classic lists. Save and restart the GUI.'))
+        ConfigListScreen.__init__(self, entries + [
             getConfigListEntry(tr('Czcionka listy kanałów', 'Channel list font'), self.listSize),
             getConfigListEntry(tr('Pogoda bezpośrednio w skinie', 'Inline weather in skin'), self.weatherInline),
             getConfigListEntry(tr('Źródło danych pogody', 'Inline weather provider'), self.weatherProvider),
@@ -204,6 +230,8 @@ class AIONextStyle(Screen, ConfigListScreen):
             settings.weatherProvider.value = self.weatherProvider.value
             settings.weatherEnabled.value = self.weatherEnabled.value
             settings.weatherPlugin.value = self.weatherPlugin.value
+            if self.view is not None:
+                restart_needed = apply_view(config, self.view.value, self.icons.value) or restart_needed
             settings.save()
             configfile.save()
         except Exception as error:
@@ -241,7 +269,7 @@ def sessionstart(reason, **kwargs):
 def Plugins(**kwargs):
     result = [
         PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=sessionstart),
-        PluginDescriptor(name='AIOHD NEXT — Live Center', description=tr('Kanał, EPG i stan odbiornika', 'Channel, EPG and receiver status'), where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=dashboard_main),
+        PluginDescriptor(name='AIOHD NEXT — Live Center', description=tr('Wykresy sygnału, sieci i obciążenia tunera', 'Live signal, traffic and system charts'), where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=dashboard_main),
         PluginDescriptor(name='AIOHD NEXT — Style', description=tr('Wygląd, większe czcionki i pogoda', 'Appearance, larger fonts and weather'), where=PluginDescriptor.WHERE_PLUGINMENU, icon='plugin.png', fnc=main),
     ]
     if settings.weatherEnabled.value:

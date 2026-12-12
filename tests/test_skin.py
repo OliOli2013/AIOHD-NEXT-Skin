@@ -137,10 +137,10 @@ class FeatureTests(unittest.TestCase):
   weather_session=types.SimpleNamespace(screen={});weather.start_weather_sources(weather_session);self.assertEqual(weather_session.screen[weather.SOURCE_CITY].text,'Pogoda');self.assertIn('Ładowanie',weather_session.screen[weather.SOURCE_CONDITION].text)
  def test_updater_version_and_command_safety(self):
   updater=load('aiofeatures.updater',B/'Plugins/Extensions/AIONextStyle/updater.py')
-  self.assertEqual(updater.CURRENT_PACKAGE_VERSION,'5.0.0-r0')
-  self.assertTrue(updater.is_newer('5.0.0-r1', updater.CURRENT_PACKAGE_VERSION))
-  self.assertTrue(updater.is_newer('5.0.1-r0', updater.CURRENT_PACKAGE_VERSION))
-  self.assertFalse(updater.is_newer('5.0.0-r0', updater.CURRENT_PACKAGE_VERSION))
+  self.assertEqual(updater.CURRENT_PACKAGE_VERSION,'5.1.0-r0')
+  self.assertTrue(updater.is_newer('5.1.0-r1', updater.CURRENT_PACKAGE_VERSION))
+  self.assertTrue(updater.is_newer('5.1.1-r0', updater.CURRENT_PACKAGE_VERSION))
+  self.assertFalse(updater.is_newer('5.1.0-r0', updater.CURRENT_PACKAGE_VERSION))
   self.assertFalse(updater.is_newer('4.0.0-r0', updater.CURRENT_PACKAGE_VERSION))
   url='https://github.com/OliOli2013/AIOHD-NEXT-Skin/releases/download/4.0.0-r1/enigma2-plugin-skins-aiohd-next_4.0.0-r1_all.ipk'
   cmd=updater.installer_command(url)

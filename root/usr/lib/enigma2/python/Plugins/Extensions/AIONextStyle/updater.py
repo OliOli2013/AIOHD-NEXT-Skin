@@ -21,7 +21,7 @@ except ImportError:  # pragma: no cover - AIOHD NEXT requires Python 3
     from urllib2 import Request, urlopen
 
 PACKAGE_NAME = 'enigma2-plugin-skins-aiohd-next'
-CURRENT_PACKAGE_VERSION = '5.0.0-r0'  # safe fallback if opkg status is unavailable
+CURRENT_PACKAGE_VERSION = '5.1.0-r0'  # safe fallback if opkg status is unavailable
 RELEASES_API = 'https://api.github.com/repos/OliOli2013/AIOHD-NEXT-Skin/releases/latest'
 DOWNLOAD_PREFIX = 'https://github.com/OliOli2013/AIOHD-NEXT-Skin/releases/download/'
 _PACKAGE_RE = re.compile(r'^enigma2-plugin-skins-aiohd-next_([0-9]+\.[0-9]+\.[0-9]+-r[0-9]+)_all\.ipk$')

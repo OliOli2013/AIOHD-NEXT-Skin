@@ -1,3 +1,11 @@
+## 5.1.0-r0 — Meridian Pulse · 2026-12-12
+
+- Dwa widoki dostępne w AIOHD NEXT — Style. Pulse łączy siedem wierszy i dwie audycje z podglądem TV. Orbit układa usługi w siatkę 3 × 3 z opisem i dalszym EPG.
+- OpenATV widzi osobno ekrany AIOHD · TV i AIOHD · Focus. Zmiana jest opcjonalna. Dostępny pozostaje starszy tryb listy.
+- Dodano 14 pikon zastępczych i 17 ikon dla źródeł, bukietów i stanów listy. Zainstalowane logo stacji ma pierwszeństwo.
+- Live Center pokazuje 120 sekund pomiarów DVB i ruchu sieciowego, trzy wskaźniki wykorzystania zasobów oraz surowy BER. Gdy brakuje SNR i AGC, górny wykres pokazuje CPU i RAM.
+- Poprawiono obsługę niedostępnych pomiarów i zerowania liczników. Pomiary zatrzymują się po ukryciu okna. Wersja do testów na odbiorniku.
+
 ## 5.0.0-r0 — Meridian · 2026-12-10
 
 - Nowy pasek TV, tryb Lite i drugi ekran INFO. Tytuł audycji, jej opis i czas emisji mają osobne miejsca.

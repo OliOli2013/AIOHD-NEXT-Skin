@@ -4,7 +4,7 @@
     <eLabel position="64,740" size="1792,284" backgroundColor="nextDock" zPosition="-3" cornerRadius="22" />
     <eLabel position="286,766" size="1,232" backgroundColor="nextDivider" zPosition="1" />
     <eLabel position="1370,766" size="1,232" backgroundColor="nextDivider" zPosition="1" />
-    <ePixmap pixmap="meridian/station.png" position="88,761" size="53,48" alphatest="blend" zPosition="2" />
+    <widget position="90,761" size="48,48" source="session.CurrentService" render="AIOServicePicon" role="type" alphatest="blend" transparent="1" zPosition="6" />
     <widget source="session.CurrentService" render="Label" position="150,763" size="110,44" font="NextBold;31" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="6" halign="right">
       <convert type="MetrixHDExtServiceInfo">ServiceNumber</convert>
     </widget>
