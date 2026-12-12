@@ -1,14 +1,19 @@
-# Weryfikacja Meridian 5.0.0-r0
+# Weryfikacja Meridian Pulse 5.1.0-r0
 
 Lokalnie uruchom polecenia z README. Testy obejmują składnię i składanie paneli XML, widgety systemowe, czcionki i grafiki, geometrię na ekranie Full HD, trzy rozmiary listy, palety, migrację z 4.0, pogodę, EPG i aktualizator. Budowanie sprawdza sumę każdego pliku w paczce.
 
+Testy Pulse sprawdzają też rozpoznawanie źródeł, pierwszeństwo lokalnych logo, presety i rozmiary kafli, cykl pracy zegara, zerowanie liczników sieci, brak sygnału i zakres rysowania wykresów. Do testów sterownika ekranu służą zastępcze obiekty Enigma2.
+
 ## Próba na odbiorniku
 
-1. Na przypisanym slocie OpenATV zrób kopię ustawień. Zanotuj wybrany akcent, powierzchnię oraz rozmiar listy w 4.0. Zainstaluj IPK i zrestartuj GUI.
+1. Na przypisanym slocie OpenATV zrób kopię ustawień. Zanotuj wybrany akcent, powierzchnię oraz rozmiar listy w 4.0 lub 5.0. Zainstaluj IPK i zrestartuj GUI.
 2. Otwórz InfoBar i drugi ekran INFO na kanale SAT i IPTV. Sprawdź długi polski tytuł, brak EPG, wyłączoną pogodę, przezroczystość na jasnym obrazie oraz tryb Lite, jeśli jest włączony.
 3. Porównaj trzy rozmiary listy, widok dwuliniowy, zmianę bukietu oraz podgląd wideo. Otwórz EPG jednej stacji i graficzne EPG z podglądem oraz bez niego. Zmiana zaznaczenia powinna zmienić opis audycji.
 4. Sprawdź menu, listę i siatkę wtyczek, odtwarzanie nagrania, głośność, Style oraz Live Center. Przełącz akcent i sprawdź go po restarcie.
 5. Przy osobnej próbie świeżej instalacji sprawdź domyślną paletę Meridian i działanie powrotu do MetrixHD.
+6. Przy aktywnej skórce AIOHD wybierz Pulse w Style. Sprawdź, czy po restarcie widać siedem kanałów, podgląd TV i godziny dwóch audycji. Zmień bukiet, sprawdź foldery, znaczniki, kanały z pikoną i bez niej oraz radio.
+7. Włącz Orbit i zrestartuj GUI. Sprawdź ruch pilota w czterech kierunkach, zmianę strony, wybór ostatniego kafla niepełnego wiersza, przewijanie długiego opisu oraz powrót do starszej listy. Porównaj ustawienia ikon z wyborem w Style.
+8. Otwórz Live Center na SAT, następnie na IPTV bez danych DVB. Po dwóch sekundach oczekuj odczytów CPU i RX/TX. Sprawdź wykres przez dwie minuty i ponownie otwórz okno. Historia ma zacząć się od początku. Zwróć uwagę na płynność obrazu i pracę pilota.
 
 Wynik testu na fizycznym odbiorniku pozostaje do potwierdzenia.
 

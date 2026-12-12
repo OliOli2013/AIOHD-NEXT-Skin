@@ -101,23 +101,60 @@ if getattr(self, "event", None) is None and not self["epg_description"].getText(
   <screen name="AIONextDashboard" position="0,0" size="1920,1080" flags="wfNoBorder" backgroundColor="nextBg">
     <ePixmap pixmap="meridian/mark.png" position="72,40" size="52,48" alphatest="blend" zPosition="2" />
     <eLabel text="AIOHD NEXT" position="140,44" size="182,40" font="NextBold;24" foregroundColor="nextText" transparent="1" valign="center" zPosition="5" />
-    <eLabel position="328,65" size="1120,1" backgroundColor="nextDivider" zPosition="1" />
-    <widget name="clock" position="1514,33" size="334,62" font="Next;27" foregroundColor="nextText" transparent="1" zPosition="6" halign="right" valign="center" />
+    <eLabel position="328,65" size="1022,1" backgroundColor="nextDivider" zPosition="1" />
+    <widget name="clock" position="1410,33" size="438,62" font="Next;27" foregroundColor="nextText" transparent="1" zPosition="6" halign="right" valign="center" />
     <eLabel text="Live Center" position="72,91" size="1670,79" font="MeridianDisplay;52" foregroundColor="nextText" transparent="1" valign="center" zPosition="5" noWrap="1" />
-    <eLabel position="72,184" size="1104,410" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
-    <eLabel position="1192,184" size="656,410" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
-    <eLabel position="72,612" size="1104,347" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
-    <eLabel position="1192,612" size="656,347" backgroundColor="nextCard" zPosition="-3" cornerRadius="22" />
-    <eLabel text="Now" position="112,218" size="988,35" font="NextBold;24" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
-    <widget name="channel" position="112,269" size="1010,56" font="MeridianDisplay;42" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" noWrap="1" />
-    <widget name="event" position="112,345" size="1006,116" font="Next;30" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
-    <widget name="next" position="112,474" size="1006,89" font="Next;24" foregroundColor="nextMuted" transparent="1" zPosition="6" valign="center" />
-    <eLabel text="Signal" position="1234,218" size="558,35" font="NextBold;24" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
-    <widget name="signal" position="1234,288" size="565,253" font="Next;30" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
-    <eLabel text="System" position="112,652" size="990,45" font="NextBold;24" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
-    <widget name="system" position="112,719" size="1012,180" font="Next;30" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
-    <eLabel text="Recordings" position="1234,652" size="568,45" font="NextBold;24" foregroundColor="nextAccent" transparent="1" valign="center" zPosition="5" />
-    <widget name="media" position="1234,719" size="560,180" font="Next;28" foregroundColor="nextText" transparent="1" zPosition="6" valign="center" />
-    <widget name="hint" position="72,983" size="1765,63" font="Next;22" foregroundColor="nextMuted" transparent="1" zPosition="6" valign="center" />
+    <eLabel position="72,184" size="1104,380" backgroundColor="nextCard" zPosition="-3" cornerRadius="20" />
+    <eLabel position="1192,184" size="656,380" backgroundColor="nextCard" zPosition="-3" cornerRadius="20" />
+    <widget position="106,200" size="315,55" font="NextBold;31" foregroundColor="nextText" transparent="1" halign="left" valign="center" zPosition="6" noWrap="1" name="mode" />
+    <widget position="454,202" size="200,50" font="NextBold;25" foregroundColor="nextAccent" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" name="primaryA" />
+    <widget position="664,202" size="200,50" font="NextBold;25" foregroundColor="nextText" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" name="primaryB" />
+    <widget position="875,202" size="263,50" font="Next;22" foregroundColor="nextMuted" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" name="signal" />
+    <widget position="182,269" size="950,218" source="signalPlot" render="Canvas" zPosition="3" backgroundColor="nextCard" />
+    <eLabel position="82,257" size="87,36" font="Next;19" foregroundColor="nextMuted" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" text="100%" />
+    <eLabel position="82,360" size="87,36" font="Next;19" foregroundColor="nextMuted" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" text="50%" />
+    <eLabel position="82,463" size="87,36" font="Next;19" foregroundColor="nextMuted" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" text="0" />
+    <eLabel position="128,495" size="120,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="−120 s" />
+    <eLabel position="362,495" size="120,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="−90 s" />
+    <eLabel position="596,495" size="120,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="−60 s" />
+    <eLabel position="830,495" size="120,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="−30 s" />
+    <widget position="1050,495" size="115,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" name="now1" />
+    <eLabel position="72,580" size="1104,380" backgroundColor="nextCard" zPosition="-3" cornerRadius="20" />
+    <eLabel position="1192,580" size="656,380" backgroundColor="nextCard" zPosition="-3" cornerRadius="20" />
+    <widget position="106,596" size="315,55" font="NextBold;31" foregroundColor="nextText" transparent="1" halign="left" valign="center" zPosition="6" noWrap="1" name="network" />
+    <widget position="421,598" size="338,50" font="NextBold;24" foregroundColor="nextAccent" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" name="rx" />
+    <widget position="778,598" size="360,50" font="NextBold;24" foregroundColor="nextText" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" name="tx" />
+    <widget position="182,665" size="950,218" source="trafficPlot" render="Canvas" zPosition="3" backgroundColor="nextCard" />
+    <widget position="82,653" size="87,36" font="Next;19" foregroundColor="nextMuted" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" name="maxRate" />
+    <widget position="82,756" size="87,36" font="Next;19" foregroundColor="nextMuted" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" name="midRate" />
+    <eLabel position="82,859" size="87,36" font="Next;19" foregroundColor="nextMuted" transparent="1" halign="right" valign="center" zPosition="6" noWrap="1" text="0" />
+    <eLabel position="128,891" size="120,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="−120 s" />
+    <eLabel position="362,891" size="120,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="−90 s" />
+    <eLabel position="596,891" size="120,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="−60 s" />
+    <eLabel position="830,891" size="120,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="−30 s" />
+    <widget position="1050,891" size="115,42" font="Next;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" name="now2" />
+    <widget position="1226,200" size="444,55" font="NextBold;30" foregroundColor="nextText" transparent="1" halign="left" valign="center" zPosition="6" noWrap="1" name="serviceTitle" />
+    <widget position="1754,204" size="49,49" source="session.CurrentService" render="AIOServicePicon" role="type" alphatest="blend" transparent="1" zPosition="6" />
+    <eLabel position="1228,271" size="580,1" backgroundColor="nextDivider" zPosition="1" cornerRadius="0" />
+    <widget position="1226,291" size="174,94" source="session.CurrentService" render="AIOServicePicon" role="logo" alphatest="blend" transparent="1" zPosition="6" />
+    <widget position="1421,288" size="390,98" font="NextBold;28" foregroundColor="nextAccent" transparent="1" halign="left" valign="center" zPosition="6" name="channel" />
+    <widget position="1226,393" size="580,82" font="MeridianDisplay;27" foregroundColor="nextText" transparent="1" halign="left" valign="center" zPosition="6" name="event" />
+    <widget position="1226,488" size="580,50" font="Next;23" foregroundColor="nextMuted" transparent="1" halign="left" valign="center" zPosition="6" noWrap="1" name="next" />
+    <widget position="1226,596" size="589,55" font="NextBold;30" foregroundColor="nextText" transparent="1" halign="left" valign="center" zPosition="6" noWrap="1" name="systemTitle" />
+    <widget position="1247,665" size="152,152" source="cpuRing" render="Canvas" zPosition="3" backgroundColor="nextCard" />
+    <widget position="1265,706" size="116,53" font="NextBold;30" foregroundColor="nextText" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" name="cpu" />
+    <eLabel position="1247,767" size="152,48" font="NextBold;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="CPU" />
+    <widget position="1441,665" size="152,152" source="ramRing" render="Canvas" zPosition="3" backgroundColor="nextCard" />
+    <widget position="1459,706" size="116,53" font="NextBold;30" foregroundColor="nextText" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" name="ram" />
+    <eLabel position="1441,767" size="152,48" font="NextBold;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="RAM" />
+    <widget position="1635,665" size="152,152" source="diskRing" render="Canvas" zPosition="3" backgroundColor="nextCard" />
+    <widget position="1653,706" size="116,53" font="NextBold;30" foregroundColor="nextText" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" name="disk" />
+    <eLabel position="1635,767" size="152,48" font="NextBold;20" foregroundColor="nextMuted" transparent="1" halign="center" valign="center" zPosition="6" noWrap="1" text="ROOT" />
+    <eLabel position="1228,840" size="580,1" backgroundColor="nextDivider" zPosition="1" cornerRadius="0" />
+    <widget position="1226,851" size="584,42" font="Next;22" foregroundColor="nextText" transparent="1" halign="left" valign="center" zPosition="6" noWrap="1" name="system" />
+    <widget position="1226,898" size="584,39" font="Next;21" foregroundColor="nextMuted" transparent="1" halign="left" valign="center" zPosition="6" noWrap="1" name="media" />
+    <eLabel position="72,975" size="1776,1" backgroundColor="nextDivider" zPosition="1" cornerRadius="0" />
+    <widget position="72,988" size="1776,52" font="Next;23" foregroundColor="nextMuted" transparent="1" halign="left" valign="center" zPosition="6" noWrap="1" name="hint" />
   </screen>
+
 </skin>

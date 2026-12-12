@@ -12,6 +12,11 @@ def configure_channel_list(screen):
         service_list = screen['list']
     except (KeyError, TypeError):
         return
+    if all(hasattr(service_list, attr) for attr in ('buildOptionEntryServicePicon', 'buildOptionEntryServicePixmap')):
+        from Tools.LoadPixmap import LoadPixmap
+        from .services import install_icons
+        install_icons(service_list, LoadPixmap)
+        return
     if not all(hasattr(service_list, key) for key in ('ServiceNameFontName', 'setItemsPerPage', 'setFontsize', 'setMode', 'l', 'listHeight', 'listWidth', 'instance', 'mode')):
         return
 

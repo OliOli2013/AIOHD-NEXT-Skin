@@ -4,4 +4,4 @@ set -eu
 root=${IPKG_INSTROOT:-}
 root=${root%/}
 python3 "$root/usr/lib/enigma2/python/Plugins/Extensions/AIONextStyle/theme.py" "$root/usr/share/enigma2/AIOHD" "$root/etc/enigma2/settings"
-printf '%s\n' 'AIOHD NEXT Meridian 5.0.0-r0 installed.' 'Select AIOHD and restart the GUI manually.' 'No automatic restart or skin activation.'
+printf '%s\n' 'AIOHD NEXT Meridian Pulse 5.1.0-r0 installed.' 'Select AIOHD and restart the GUI manually.' 'No automatic restart or skin activation.'

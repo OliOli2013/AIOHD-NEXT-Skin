@@ -95,4 +95,82 @@
       </panel>
     </mode>
   </template>
+  <template component="serviceList" name="Pulse" screens="ChannelSelectionDefault" fonts="NextBold;28,Next;24,NextBold;21,Next;21">
+    <mode name="services" itemWidth="1032" itemHeight="106" orientation="vertical" foregroundColor="nextText" foregroundColorSelected="white" backgroundColor="nextCard" backgroundColorSelected="nextSelection">
+      <rectangle position="12,104" size="1010,1" foregroundColor="nextDivider" foregroundColorSelected="nextAccent" />
+      <text position="3,0" size="78,101" index="Number" font="2" horizontalAlignment="right" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <pixmap position="92,24" size="137,55" index="Picon" alpha="blend" scale="centerScaled" />
+      <text position="240,10" size="636,40" index="ServiceName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextText" foregroundColorSelected="white" serviceNotAvailColor="darkgrey" recordColor="layer-a-channelselection-foreground-colorServiceRecorded" pseudoColor="layer-a-channelselection-foreground-colorServicePseudoRecorded" streamColor="layer-a-channelselection-foreground-colorServiceStreamed" />
+      <pixmap position="970,10" size="40,40" index="ServiceTypeImage" alpha="blend" scale="centerScaled" />
+      <pixmap position="928,13" size="34,34" index="CryptoImage" alpha="blend" scale="centerScaled" />
+      <pixmap position="886,13" size="34,34" index="RecordingIndicator" alpha="blend" scale="centerScaled" />
+      <text position="240,53" size="76,34" index="StartTime1" font="2" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <text position="320,51" size="306,36" index="Title1" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextText" foregroundColorSelected="white" />
+      <text position="645,53" size="75,34" index="StartTime2" font="2" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextMuted" foregroundColorSelected="white" />
+      <text position="724,52" size="288,35" index="Title2" font="3" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextMuted" foregroundColorSelected="white" />
+      <progress position="241,92" size="769,6" index="Progress" borderWidth="0" foregroundColor="nextAccent" foregroundColorSelected="white" backgroundColor="nextTrack" />
+    </mode>
+    <mode name="other" itemWidth="1032" itemHeight="106" orientation="vertical" foregroundColor="nextText" foregroundColorSelected="white" backgroundColor="nextCard" backgroundColorSelected="nextSelection">
+      <text position="106,0" size="904,105" index="EntryName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextText" foregroundColorSelected="white" />
+      <pixmap position="17,21" size="64,64" index="FolderImage" alpha="blend" scale="centerScaled" />
+      <text position="106,0" size="904,105" index="FolderName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <pixmap position="17,21" size="64,64" index="MarkerImage" alpha="blend" scale="centerScaled" />
+      <text position="106,0" size="904,105" index="MarkerName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+    </mode>
+    <mode name="bouquets" itemWidth="1032" itemHeight="106" orientation="vertical" foregroundColor="nextText" foregroundColorSelected="white" backgroundColor="nextCard" backgroundColorSelected="nextSelection">
+      <rectangle position="12,104" size="1010,1" foregroundColor="nextDivider" foregroundColorSelected="nextAccent" />
+      <text position="3,0" size="78,101" index="Number" font="2" horizontalAlignment="right" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <pixmap position="92,24" size="137,55" index="Picon" alpha="blend" scale="centerScaled" />
+      <text position="240,10" size="636,40" index="ServiceName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextText" foregroundColorSelected="white" serviceNotAvailColor="darkgrey" recordColor="layer-a-channelselection-foreground-colorServiceRecorded" pseudoColor="layer-a-channelselection-foreground-colorServicePseudoRecorded" streamColor="layer-a-channelselection-foreground-colorServiceStreamed" />
+      <pixmap position="970,10" size="40,40" index="ServiceTypeImage" alpha="blend" scale="centerScaled" />
+      <pixmap position="928,13" size="34,34" index="CryptoImage" alpha="blend" scale="centerScaled" />
+      <pixmap position="886,13" size="34,34" index="RecordingIndicator" alpha="blend" scale="centerScaled" />
+      <text position="240,53" size="76,34" index="StartTime1" font="2" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <text position="320,51" size="306,36" index="Title1" font="1" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextText" foregroundColorSelected="white" />
+      <text position="645,53" size="75,34" index="StartTime2" font="2" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextMuted" foregroundColorSelected="white" />
+      <text position="724,52" size="288,35" index="Title2" font="3" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextMuted" foregroundColorSelected="white" />
+      <progress position="241,92" size="769,6" index="Progress" borderWidth="0" foregroundColor="nextAccent" foregroundColorSelected="white" backgroundColor="nextTrack" />
+      <pixmap position="17,21" size="64,64" index="FolderImage" alpha="blend" scale="centerScaled" />
+      <text position="106,0" size="904,105" index="FolderName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <pixmap position="17,21" size="64,64" index="MarkerImage" alpha="blend" scale="centerScaled" />
+      <text position="106,0" size="904,105" index="MarkerName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+    </mode>
+  </template>
+  <template component="serviceList" name="Orbit" screens="ChannelSelectionFocus" fonts="NextBold;25,Next;22,NextBold;21,Next;20">
+    <mode name="services" itemWidth="344" itemHeight="246" orientation="grid" foregroundColor="nextText" foregroundColorSelected="white" backgroundColor="nextCard" backgroundColorSelected="nextSelection">
+      <rectangle position="342,12" size="1,222" foregroundColor="nextDivider" foregroundColorSelected="nextAccent" />
+      <rectangle position="14,244" size="314,1" foregroundColor="nextDivider" foregroundColorSelected="nextAccent" />
+      <text position="16,8" size="90,35" index="Number" font="2" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <pixmap position="117,39" size="165,66" index="Picon" alpha="blend" scale="centerScaled" />
+      <pixmap position="285,14" size="41,41" index="ServiceTypeImage" alpha="blend" scale="centerScaled" />
+      <pixmap position="289,66" size="33,33" index="CryptoImage" alpha="blend" scale="centerScaled" />
+      <pixmap position="18,65" size="33,33" index="RecordingIndicator" alpha="blend" scale="centerScaled" />
+      <text position="12,118" size="318,38" index="ServiceName" font="0" horizontalAlignment="center" verticalAlignment="center" wrap="noWrap" foregroundColor="nextText" foregroundColorSelected="white" serviceNotAvailColor="darkgrey" recordColor="layer-a-channelselection-foreground-colorServiceRecorded" pseudoColor="layer-a-channelselection-foreground-colorServicePseudoRecorded" streamColor="layer-a-channelselection-foreground-colorServiceStreamed" />
+      <text position="12,158" size="318,36" index="Title1" font="1" horizontalAlignment="center" verticalAlignment="center" wrap="noWrap" foregroundColor="nextMuted" foregroundColorSelected="white" />
+      <progress position="24,213" size="294,6" index="Progress" borderWidth="0" foregroundColor="nextAccent" foregroundColorSelected="white" backgroundColor="nextTrack" />
+    </mode>
+    <mode name="other" itemWidth="1032" itemHeight="106" orientation="vertical" foregroundColor="nextText" foregroundColorSelected="white" backgroundColor="nextCard" backgroundColorSelected="nextSelection">
+      <text position="106,0" size="904,105" index="EntryName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextText" foregroundColorSelected="white" />
+      <pixmap position="17,21" size="64,64" index="FolderImage" alpha="blend" scale="centerScaled" />
+      <text position="106,0" size="904,105" index="FolderName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <pixmap position="17,21" size="64,64" index="MarkerImage" alpha="blend" scale="centerScaled" />
+      <text position="106,0" size="904,105" index="MarkerName" font="0" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+    </mode>
+    <mode name="bouquets" itemWidth="344" itemHeight="246" orientation="grid" foregroundColor="nextText" foregroundColorSelected="white" backgroundColor="nextCard" backgroundColorSelected="nextSelection">
+      <rectangle position="342,12" size="1,222" foregroundColor="nextDivider" foregroundColorSelected="nextAccent" />
+      <rectangle position="14,244" size="314,1" foregroundColor="nextDivider" foregroundColorSelected="nextAccent" />
+      <text position="16,8" size="90,35" index="Number" font="2" horizontalAlignment="left" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <pixmap position="117,39" size="165,66" index="Picon" alpha="blend" scale="centerScaled" />
+      <pixmap position="285,14" size="41,41" index="ServiceTypeImage" alpha="blend" scale="centerScaled" />
+      <pixmap position="289,66" size="33,33" index="CryptoImage" alpha="blend" scale="centerScaled" />
+      <pixmap position="18,65" size="33,33" index="RecordingIndicator" alpha="blend" scale="centerScaled" />
+      <text position="12,118" size="318,38" index="ServiceName" font="0" horizontalAlignment="center" verticalAlignment="center" wrap="noWrap" foregroundColor="nextText" foregroundColorSelected="white" serviceNotAvailColor="darkgrey" recordColor="layer-a-channelselection-foreground-colorServiceRecorded" pseudoColor="layer-a-channelselection-foreground-colorServicePseudoRecorded" streamColor="layer-a-channelselection-foreground-colorServiceStreamed" />
+      <text position="12,158" size="318,36" index="Title1" font="1" horizontalAlignment="center" verticalAlignment="center" wrap="noWrap" foregroundColor="nextMuted" foregroundColorSelected="white" />
+      <progress position="24,213" size="294,6" index="Progress" borderWidth="0" foregroundColor="nextAccent" foregroundColorSelected="white" backgroundColor="nextTrack" />
+      <pixmap position="131,47" size="82,82" index="FolderImage" alpha="blend" scale="centerScaled" />
+      <text position="14,143" size="316,51" index="FolderName" font="0" horizontalAlignment="center" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+      <pixmap position="131,47" size="82,82" index="MarkerImage" alpha="blend" scale="centerScaled" />
+      <text position="14,143" size="316,51" index="MarkerName" font="0" horizontalAlignment="center" verticalAlignment="center" wrap="noWrap" foregroundColor="nextAccent" foregroundColorSelected="white" />
+    </mode>
+  </template>
 </templates>

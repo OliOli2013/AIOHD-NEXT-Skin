@@ -1,8 +1,17 @@
-# AIOHD NEXT 5.0 Meridian
+# AIOHD NEXT 5.1 Meridian Pulse
 
-**Receiver test build 5.0.0-r0** for OpenATV / Python 3, at 1920 × 1080.
+**Receiver test build 5.1.0-r0** for OpenATV / Python 3, at 1920 × 1080.
 
-![Meridian main menu with sample programme data](root/usr/share/enigma2/AIOHD/preview.png)
+![Orbit channel view with sample programmes](docs/orbit.webp)
+
+Activate AIOHD and restart the GUI. Go to **Plugins → AIOHD NEXT — Style → Channel view**, choose a preset, save with green and restart the GUI. Installation preserves the current view. The extra controls require native OpenATV list templates. The legacy list remains available.
+
+- **Orbit** pairs a 3 × 3 grid with a programme description and four upcoming events. The native combination is **AIOHD · Focus + Orbit**.
+- **[Pulse](docs/pulse.webp)** pairs seven now/next rows with a live TV preview. Choose **AIOHD · TV + Pulse** in native settings.
+- Both presets enable station logos and service type icons by default. Change this under **List picons**. Local service badges fill in for missing station logos. The source is inferred from the service reference.
+- **Extensions → [AIOHD NEXT — Live Center](docs/live-center.webp)** shows two minutes of SNR/AGC or CPU/RAM, aggregate RX/TX in Mb/s, CPU, RAM and root filesystem usage. Sampling runs every two seconds while visible. VPN or bridged interfaces can double-count traffic. Values describe the receiver as a whole. A dash indicates missing data.
+
+Screens are desktop previews based on skin XML with sample services, programme data and readings. Hardware verification is pending.
 
 [Polski](README.md) · [Changelog](CHANGELOG.md) · [Testing](TESTING.md)
 
@@ -16,7 +25,7 @@
 Copy the IPK to `/tmp` on an OpenATV receiver with `opkg`. Back up settings and wait for active recordings to finish.
 
 ```sh
-opkg install /tmp/enigma2-plugin-skins-aiohd-next_5.0.0-r0_all.ipk
+opkg install /tmp/enigma2-plugin-skins-aiohd-next_5.1.0-r0_all.ipk
 ```
 
 Select **AIOHD** in the skin selector and restart the GUI. If AIOHD is already active, just restart the GUI. **Plugins → AIOHD NEXT — Style** controls the accent, surface, typography and weather. Select **MetrixHD** to return to the base skin.
