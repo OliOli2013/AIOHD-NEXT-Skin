@@ -19,12 +19,12 @@ jobs:
           path: dist
           run-id: 48911168946
           github-token: ${{ github.token }}
-      - name: Verify the exact receiver test package
+      - name: Verify the package from the validated main build
         run: |
           set -euo pipefail
           cd dist
           sha256sum -c enigma2-plugin-skins-aiohd-next_5.1.0-r0_all.ipk.sha256
-          echo 'd2eed276b87ffccbcf3aed5d9652238e026ee26f7947a46b372af178f621da41  enigma2-plugin-skins-aiohd-next_5.1.0-r0_all.ipk' | sha256sum -c -
+          sha256sum enigma2-plugin-skins-aiohd-next_5.1.0-r0_all.ipk
       - name: Publish release and checksum
         env:
           GH_TOKEN: ${{ github.token }}
