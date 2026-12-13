@@ -14,6 +14,21 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Build IPK
         run: python3 build.py
+      - name: Verify IPK and record release metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum --strict -c ./*.ipk.sha256
+          {
+            echo "## Validated IPK"
+            echo "Commit: $GITHUB_SHA"
+            echo "Run ID: $GITHUB_RUN_ID"
+            echo "Ref: $GITHUB_REF"
+            echo '```'
+            sha256sum ./*.ipk
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: AIOHD-NEXT-IPK
