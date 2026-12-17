@@ -1,5 +1,9 @@
 # AIOHD NEXT 5.1 Meridian Pulse
 
+[Wydanie 5.0.0-r0 · 11.12.2026](https://aio-iptv-projekt.pages.dev/skin-aiohd-next) · [Archiwum dokumentacji](docs/archive/README.md)
+
+**5.1.0-r0 Meridian Pulse** z 12.12.2026 jest przeznaczona do testów. [Pobierz stabilne 5.0.0-r0](https://aio-iptv-projekt.pages.dev/skin-aiohd-next).
+
 Skórka Full HD 1920 × 1080 dla Enigma2 na OpenATV. Wersja do testów na odbiorniku **5.1.0-r0**.
 
 [English](README.en.md) · [Historia zmian](CHANGELOG.md) · [Testy](TESTING.md) · [Instalacja](#instalacja-na-tunerze)
